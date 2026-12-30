@@ -1,453 +1,1402 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Taeoh Kim</title>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.3/font/bootstrap-icons.css">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="publications.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NAVER Cloud Vision — Research Publications · Taeoh Kim</title>
+  <meta name="description" content="Full publication list of NAVER Cloud Vision Team across Human, 3D/4D, Perception, Image/Video Understanding, Generation, Multimodal LLMs, and Safety.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-67YTF6PKNH"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-67YTF6PKNH');
+  </script>
+  <style>
+    :root {
+      --bg: #080b10;
+      --bg-elevated: #0d121a;
+      --surface: rgba(16, 23, 34, 0.76);
+      --surface-solid: #111824;
+      --surface-hover: #172131;
+      --border: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(3, 199, 90, 0.38);
+      --text-primary: #f1f5f9;
+      --text-secondary: #a1b0c4;
+      --text-muted: #64748b;
+      --accent: #03c75a;
+      --accent-bright: #2ee59d;
+      --accent-soft: rgba(3, 199, 90, 0.12);
+      --accent-cyan: #38bdf8;
+      --cyan-soft: rgba(56, 189, 248, 0.12);
+      --award: #f43f5e;
+      --award-soft: rgba(244, 63, 94, 0.15);
+      --gold: #f59e0b;
+      --gold-soft: rgba(245, 158, 11, 0.14);
+      --nav-bg: rgba(8, 11, 16, 0.76);
+      --shadow-card: 0 12px 36px rgba(0, 0, 0, 0.34);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-pill: 999px;
+      --max-w: 1080px;
+      --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    [data-theme="light"] {
+      --bg: #f5f7fb;
+      --bg-elevated: #ffffff;
+      --surface: rgba(255, 255, 255, 0.88);
+      --surface-solid: #ffffff;
+      --surface-hover: #f1f5f9;
+      --border: rgba(15, 23, 42, 0.10);
+      --border-strong: rgba(0, 168, 76, 0.38);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent: #00a84c;
+      --accent-bright: #008c3e;
+      --accent-soft: rgba(0, 168, 76, 0.10);
+      --accent-cyan: #0284c7;
+      --cyan-soft: rgba(2, 132, 199, 0.10);
+      --award: #e11d48;
+      --award-soft: rgba(225, 29, 72, 0.10);
+      --gold: #d97706;
+      --gold-soft: rgba(217, 119, 6, 0.11);
+      --nav-bg: rgba(245, 247, 251, 0.84);
+      --shadow-card: 0 10px 30px rgba(15, 23, 42, 0.06);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg);
+      color: var(--text-primary);
+      line-height: 1.68;
+      font-size: 15.5px;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    #flow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.65;
+    }
+
+    .ambient-glow {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 14% 12%, rgba(3, 199, 90, 0.09), transparent 36%),
+        radial-gradient(circle at 86% 24%, rgba(56, 189, 248, 0.07), transparent 38%);
+    }
+
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2.5px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-cyan));
+      z-index: 1000;
+      transition: width 0.08s linear;
+    }
+
+    a {
+      color: var(--accent-bright);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    a:hover {
+      color: var(--accent-cyan);
+    }
+
+    /* Top Navigation (Shared with Main Page) */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: var(--nav-bg);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 66px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.12rem;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+    }
+
+    .brand:hover {
+      color: var(--text-primary);
+    }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    .brand-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      padding: 2px 7px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 7px 13px;
+      border-radius: var(--radius-pill);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text-primary);
+      background: var(--accent-soft);
+    }
+
+    .nav-links a.active {
+      color: var(--accent-bright);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .menu-toggle {
+      display: none;
+    }
+
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      top: 66px;
+      left: 0;
+      right: 0;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px 20px;
+      z-index: 99;
+      box-shadow: var(--shadow-card);
+    }
+
+    .mobile-drawer.open {
+      display: block;
+      animation: slideDown 0.22s ease;
+    }
+
+    .mobile-drawer a {
+      display: block;
+      padding: 11px 12px;
+      border-radius: 10px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .mobile-drawer a:hover,
+    .mobile-drawer a.active {
+      color: var(--accent-bright);
+      background: var(--accent-soft);
+    }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Main Container */
+    main {
+      position: relative;
+      z-index: 1;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+
+    /* Team Hero Banner */
+    .team-hero {
+      position: relative;
+      padding: 36px 40px;
+      border-radius: 24px;
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+      margin-bottom: 36px;
+      overflow: hidden;
+      animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .team-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(520px circle at var(--mx, 18%) var(--my, 18%), rgba(3, 199, 90, 0.08), transparent 60%);
+      pointer-events: none;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent-bright);
+      background: var(--accent-soft);
+      border: 1px solid var(--border-strong);
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 16px;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-bright);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(46, 229, 157, 0.65); }
+      70% { box-shadow: 0 0 0 8px rgba(46, 229, 157, 0); }
+    }
+
+    .team-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 3.8vw, 2.7rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 14px;
+    }
+
+    .team-title span {
+      background: linear-gradient(120deg, var(--text-primary) 20%, var(--accent-bright) 72%, var(--accent-cyan) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .team-desc {
+      color: var(--text-secondary);
+      font-size: 0.97rem;
+      max-width: 72ch;
+      margin-bottom: 20px;
+    }
+
+    .area-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .area-tag {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .area-tag:hover,
+    .area-tag.active {
+      color: var(--accent-bright);
+      border-color: var(--border-strong);
+      background: var(--accent-soft);
+    }
+
+    /* Controls */
+    .controls-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .search-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 11px 16px 11px 42px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .search-box input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .pub-counter {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .filter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .chip:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #04130a;
+      font-weight: 600;
+    }
+
+    /* Year Groups & Compact Scannable Cards */
+    .year-group {
+      margin-bottom: 30px;
+    }
+
+    .year-divider {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .year-label {
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--accent-bright);
+    }
+
+    .year-count {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .year-line {
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .pub-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .pub-card {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 18px 22px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      transition: border-color 0.22s ease, background 0.22s ease, transform 0.22s ease;
+    }
+
+    .pub-card:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-hover);
+      transform: translateY(-2px);
+    }
+
+    .pub-body {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .pub-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 7px;
+    }
+
+    .badge {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2.5px 9px;
+      border-radius: var(--radius-pill);
+    }
+
+    .badge-venue {
+      background: var(--accent-soft);
+      color: var(--accent-bright);
+      border: 1px solid rgba(3, 199, 90, 0.24);
+    }
+
+    .badge-award {
+      background: var(--award-soft);
+      color: var(--award);
+      border: 1px solid rgba(244, 63, 94, 0.30);
+    }
+
+    .badge-area {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      font-weight: 500;
+    }
+
+    .pub-title {
+      font-family: var(--font-display);
+      font-size: 1.02rem;
+      font-weight: 600;
+      line-height: 1.42;
+      color: var(--text-primary);
+      margin-bottom: 5px;
+    }
+
+    .pub-authors {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .pub-authors .me {
+      color: var(--text-primary);
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-color: var(--accent);
+      text-underline-offset: 3px;
+    }
+
+    .pub-action {
+      flex-shrink: 0;
+      align-self: center;
+    }
+
+    .pub-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-mono);
+      font-size: 0.77rem;
+      font-weight: 500;
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(56, 189, 248, 0.34);
+      color: var(--accent-cyan);
+      background: var(--cyan-soft);
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .pub-link:hover {
+      background: var(--accent-cyan);
+      color: #06131f;
+      border-color: var(--accent-cyan);
+    }
+
+    .pub-link-muted {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      padding: 6px 11px;
+      border-radius: var(--radius-pill);
+      border: 1px dashed var(--border);
+      white-space: nowrap;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--text-muted);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-lg);
+    }
+
+    /* Footer & Back to Top */
+    .site-footer {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--border);
+      padding: 28px 24px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    .site-footer strong {
+      color: var(--accent-bright);
+      font-weight: 600;
+    }
+
+    #top-btn {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 90;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-solid);
+      color: var(--accent-bright);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: var(--shadow-card);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: all 0.25s ease;
+    }
+
+    #top-btn.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    #top-btn:hover {
+      background: var(--accent);
+      color: #04130a;
+    }
+
+    @media (max-width: 720px) {
+      .nav-links,
+      .brand-tag {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      main {
+        padding: 24px 16px 64px;
+      }
+
+      .team-hero {
+        padding: 24px 20px;
+      }
+
+      .pub-card {
+        flex-direction: column;
+        gap: 12px;
+        padding: 16px 18px;
+      }
+
+      .pub-action {
+        align-self: flex-start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+      #flow-canvas { display: none; }
+    }
+  </style>
 </head>
 <body>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  <canvas id="flow-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-glow" aria-hidden="true"></div>
 
-<nav id="sidebar" class="d-none d-lg-block">
-    <h2 class="sidebar-title">Taeoh Kim</h2>
-    <ul class="nav flex-column">
-      <li class="nav-item">
-          <a class="nav-link" href="index.html#about">About</a>
-      </li>
-      <li class="nav-item">
-          <a class="nav-link" href="index.html#news">News</a>
-      </li>
-      <li class="nav-item">
-          <a class="nav-link" href="index.html#publications">Publications</a>
-      </li>
-      <li class="nav-item">
-          <a class="nav-link" href="publications.html">NC Vision</a>
-      </li>
-  </ul>
-</nav>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Taeoh Kim</span>
+        <span class="brand-tag">NC Vision</span>
+      </a>
 
-<button class="btn btn-primary d-lg-none position-fixed top-0 start-0 m-3" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar" aria-controls="mobileSidebar">
-    <i class="bi bi-list"></i>
-</button>
+      <ul class="nav-links">
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#career">Focus</a></li>
+        <li><a href="index.html#news">News</a></li>
+        <li><a href="index.html#publications">Publications</a></li>
+        <li><a href="publications.html" class="active">NC Vision</a></li>
+      </ul>
 
-<div class="offcanvas offcanvas-start d-lg-none" tabindex="-1" id="mobileSidebar" aria-labelledby="mobileSidebarLabel">
-<div class="offcanvas-header">
-    <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
-</div>
-<div class="offcanvas-body">
-    <ul class="nav flex-column">
-        <li class="nav-item">
-          <a class="nav-link" href="index.html#about">About</a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link" href="index.html#news">News</a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link" href="index.html#publications">Publications</a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link" href="publications.html">NC Vision</a>
-        </li>
-    </ul>
-</div>
-</div>
-
-<div id="main-content">
-    <section id="publications">
-      <h1>Research in NAVER Cloud Vision</h1>
-      <p>NAVER Cloud Vision Team conducts research across a wide range of Computer Vision and Machine Learning areas,</p>
-      <p>including Human, 3D/4D, Perception, Image/Video Understanding, Image/Video Generation, Multimodal LLMs, and Safety.</p>
-      <p>Below is the full publication list of our team.</p>
-      <br>
-
-      <div class="publication-item">
-        <h5>Less Supervision, Better Generalization: Weakly Supervised Fake Region Localization in Diffusion-Edited Images</h5>
-        <p class="authors">Junhee Lee, Donghyeon Jeon, Taeoh Kim, Beomyoung Kim, MyeongAh Cho</p>
-        <p class="pub-meta">
-          <span class="conference-name">NeurIPS 2026</span>
-          <a href="https://arxiv.org/abs/2609.36882" target="_blank" class="btn-paper">Paper</a>
-        </p>
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" aria-label="Toggle color theme" title="Toggle Dark / Light Mode">
+          <svg id="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg id="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="icon-btn menu-toggle" id="menu-toggle" aria-label="Open menu">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
       </div>
-
-      <div class="publication-item">
-        <h5>Video-Oasis: Rethinking Evaluation of Video Understanding</h5>
-        <p class="authors">Geuntaek Lim, Minho Shim, Sungjune Park, Jaeyun Lee, Inwoong Lee, Taeoh Kim, Dongyoon Wee, Yukyung Choi</p>
-        <p class="pub-meta">
-          <span class="conference-name">ECCV 2026</span>
-          <a href="https://arxiv.org/abs/2603.29616" target="_blank" class="btn-paper">Paper</a>
-        </p>
-      </div>
-
-      <div class="publication-item">
-        <h5>Why Can't I Open My Drawer? Mitigating Object-Driven Shortcuts in Zero-Shot Compositional Action Recognition</h5>
-        <p class="authors">Geo Ahn, Inwoong Lee, Taeoh Kim, Minho Shim, Dongyoon Wee, Jinwoo Choi</p>
-        <p class="pub-meta">
-          <span class="conference-name">ECCV 2026</span>
-          <a href="https://arxiv.org/abs/2601.16211" target="_blank" class="btn-paper">Paper</a>
-        </p>
-      </div>
-
-      <div class="publication-item">
-        <h5>Learning from Adversity: Semantic-Aware Mask Refinement through Adversarial Perturbation</h5>
-        <p class="authors">Beomyoung Kim, Sung Ju Hwang</p>
-        <p class="pub-meta">
-          <span class="conference-name">ECCV 2026</span>
-        </p>
-      </div>
-
-      <div class="publication-item">
-        <h5>SpatialBoost: Enhancing Visual Representation through Language-Guided Reasoning</h5>
-        <p class="authors">Byungwoo Jeon, Dongyoung Kim, Huiwon Jang, Insoo Kim, Jinwoo Shin</p>
-        <p class="pub-meta">
-          <span class="conference-name">ECCV 2026</span>
-          <a href="https://arxiv.org/abs/2603.22057" target="_blank" class="btn-paper">Paper</a>
-        </p>
-      </div>
-
-
-      <div class="publication-item">
-        <h5>SeaCache: Spectral-Evolution-Aware Cache for Accelerating Diffusion Models</h5>
-        <p class="authors">Jiwoo Chung, Sangeek Hyun, MinKyu Lee, Byeongju Han, Geonho Cha, Dongyoon Wee, Youngjun Hong, Jae-Pil Heo</p>
-        <p class="pub-meta">
-          <span class="conference-name">CVPR 2026</span>
-          <span class="pub-badge">Best Paper Finalist</span>
-          <a href="https://arxiv.org/abs/2602.18993" target="_blank" class="btn-paper">Paper</a>
-        </p>
-      </div>
-
-
-      <div class="publication-item">
-        <h5>Decomposed Attention Fusion in MLLMs for Training-Free Video Reasoning Segmentation</h5>
-        <p class="authors">Su Ho Han, Jeongseok Hyun, Pilhyeon Lee, Minho Shim, Dongyoon Wee, Seon Joo Kim</p>
-        <p class="pub-meta">
-          <span class="conference-name">ICLR 2026</span>
-          <a href="https://arxiv.org/abs/2510.19592" target="_blank" class="btn-paper">Paper</a>
-        </p>
-      </div>
-
-
-      <div class="publication-item">
-        <h5>ZIM: Zero-Shot Image Matting for Anything</h5>
-        <p class="authors">Beomyoung Kim, Chanyong Shin, Joonhyun Jeong, Hyungsik Jung, Se-Yun Lee, Sewhan Chun, Dong-Hyun Hwang, Joonsang Yu</p>
-        <p class="pub-meta">
-          <span class="conference-name">ICCV 2025</span>
-          <span class="pub-badge">Highlight</span>
-          <a href="https://arxiv.org/abs/2411.00626" target="_blank" class="btn-paper">Paper</a>
-        </p>
-      </div>
-
-      <div class="publication-item">
-        <h5>Humans as a Calibration Pattern: Dynamic 3D Scene Reconstruction from Unsynchronized and Uncalibrated Videos</h5>
-        <p class="authors">Changwoon Choi, Jeongjun Kim, Geonho Cha, Minkwan Kim, Dongyoon Wee, Young Min Kim</p>
-        <p class="pub-meta">
-          <span class="conference-name">ICCV 2025</span>
-          <a href="https://arxiv.org/abs/2412.19089" target="_blank" class="btn-paper">Paper</a>
-        </p>
-      </div>
-
-      <div class="publication-item">
-        <h5>Multi-Granular Spatio-Temporal Token Merging for Training-Free Acceleration of Video LLMs</h5>
-        <p class="authors">Jeongseok Hyun, Sukjun Hwang, Su Ho Han, Taeoh Kim, Inwoong Lee, Dongyoon Wee, Joon-Young Lee, Seon Joo Kim, Minho Shim</p>
-        <p class="pub-meta">
-          <span class="conference-name">ICCV 2025</span>
-          <a href="https://arxiv.org/abs/2507.07990" target="_blank" class="btn-paper">Paper</a>
-        </p>
-      </div>
-
-      <div class="publication-item">
-        <h5>Prototypes are Balanced Units for Efficient and Effective Partially Relevant Video Retrieval</h5>
-        <p class="authors">Wonjun Moon, Cheol-Ho Cho, Woojin Jun, Taeoh Kim, Inwoong Lee, Dongyoon Wee, Minho Shim, Jae-Pil Heo</p>
-        <p class="pub-meta">
-          <span class="conference-name">ICCV 2025</span>
-          <a href="https://arxiv.org/abs/2504.13035" target="_blank" class="btn-paper">Paper</a>
-        </p>
-      </div>
-
-      <div class="publication-item">
-        <h5>CoMoGaussian: Continuous Motion-Aware Gaussian Splatting from Motion-Blurred Images</h5>
-        <p class="authors">Jungho Lee, DongHyeong Kim, Dogyoon Lee, Suhwan Cho, Minhyeok Lee, Wonjoon Lee, Taeoh Kim, Dongyoon Wee, Sangyoun Lee</p>
-        <p class="pub-meta">
-          <span class="conference-name">ICCV 2025</span>
-          <a href="https://arxiv.org/abs/2503.05332" target="_blank" class="btn-paper">Paper</a>
-        </p>
-      </div>
-
-      <div class="publication-item">
-        <h5>Group-wise Scaling and Orthogonal Decomposition for Domain-Invariant Feature Extraction in Face Anti-Spoofing</h5>
-        <p class="authors">Seungjin Jung, Kanghee Lee, Yonghyun Jeong, Haeun Noh, Jungmin Lee, Jongwon Choi</p>
-        <p class="pub-meta">
-          <span class="conference-name">ICCV 2025</span>
-          <a href="https://arxiv.org/abs/2507.04006" target="_blank" class="btn-paper">Paper</a>
-        </p>
-      </div>
-
-      <div class="publication-item">
-        <h5>Beyond Spatial Frequency: Pixel-wise Temporal Frequency-based Deepfake Video Detection</h5>
-        <p class="authors">Taehoon Kim, Jongwook Choi, Yonghyun Jeong, Haeun Noh, Jaejun Yoo, Seungryul Baek, Jongwon Choi</p>
-        <p class="pub-meta">
-          <span class="conference-name">ICCV 2025</span>
-          <a href="https://arxiv.org/abs/2507.02398" target="_blank" class="btn-paper">Paper</a>
-        </p>
-      </div>
-
-
-      <div class="publication-item">
-        <h5>ControlFace: Harnessing Facial Parametric Control for Face Rigging</h5>
-        <p class="authors">Wooseok Jang, Youngjun Hong, Gunho Cha, Seungryong Kim</p>
-        <p class="pub-meta">
-          <span class="conference-name">CVPR 2025</span>
-          <a href="https://arxiv.org/abs/2412.01160" target="_blank" class="btn-paper">Paper</a>
-        </p>
-      </div>
-
-      <div class="publication-item">
-        <h5>CoCoGaussian: Leveraging Circle of Confusion for Gaussian Splatting from Defocused Images</h5>
-        <p class="authors">Jungho Lee, Suhwan Cho, Taeoh Kim, Ho-Deok Jang, Minhyeok Lee, Geonho Cha, Dongyoon Wee, Dogyoon Lee, Sangyoun Lee</p>
-        <p class="pub-meta">
-          <span class="conference-name">CVPR 2025</span>
-          <a href="https://arxiv.org/abs/2412.16028" target="_blank" class="btn-paper">Paper</a>
-        </p>
-      </div>
-
-      <div class="publication-item">
-        <h5>Playing the Fool: Jailbreaking LLMs and Multimodal LLMs with Out-of-Distribution Strategy</h5>
-        <p class="authors">Joonhyun Jeong, Seyun Bae, Yeonsung Jung, Jaeryong Hwang, Eunho Yang</p>
-        <p class="pub-meta">
-          <span class="conference-name">CVPR 2025</span>
-          <a href="https://arxiv.org/abs/2503.20823" target="_blank" class="btn-paper">Paper</a>
-        </p>
-      </div>
-
-
-      <div class="publication-item">
-        <h5>SpoofFusion: Synthetic image generation with Text-to-Image Models for Face Anti-Spoofing</h5>
-        <p class="authors">Naeun Ko, Yonghyun Jeong, Jongchul Ye</p>
-        <p class="pub-meta">
-          <span class="conference-name">WACV 2025</span>
-          <a href="https://openaccess.thecvf.com/content/WACV2025/papers/Ko_Text-to-Image_Synthesis_for_Domain_Generalization_in_Face_Anti-Spoofing_WACV_2025_paper.pdf" target="_blank" class="btn-paper">Paper</a>
-        </p>
-      </div>
-
-
-      <div class="publication-item">
-        <h5>Towards Multi-Domain Learning for Generalizable Video Anomaly Detection</h5>
-        <p class="authors">MyeongAh Cho, Taeoh Kim, Minho Shim, Dongyoon Wee, Sangyoun Lee</p>
-        <p class="pub-meta">
-          <span class="conference-name">NeurIPS 2024</span>
-          <a href="https://openreview.net/pdf?id=ywEQkCmImh" target="_blank" class="btn-paper">Paper</a>
-        </p>
-      </div>
-
-
-      <div class="publication-item">
-        <h5>Classification Matters: Improving Video Action Detection with Class-Specific Attention</h5>
-        <p class="authors">Jinsung Lee, Taeoh Kim, Inwoong Lee, Minho Shim, Dongyoon Wee, Minsu Cho, Suha Kwak</p>
-        <p class="pub-meta">
-          <span class="conference-name">ECCV 2024</span>
-          <span class="pub-badge">Oral</span>
-          <a href="https://arxiv.org/abs/2407.19698" target="_blank" class="btn-paper">Paper</a>
-        </p>
-      </div>
-
-      <div class="publication-item">
-        <h5>Regularizing Dynamic Radiance Fields with Kinematic Fields</h5>
-        <p class="authors">Woobin Im, Geonho Cha, Sebin Lee, Jumin Lee, Juhyeong Seon, Dongyoon Wee, Sung-Eui Yoon</p>
-        <p class="pub-meta">
-          <span class="conference-name">ECCV 2024</span>
-          <a href="https://arxiv.org/abs/2407.14059" target="_blank" class="btn-paper">Paper</a>
-        </p>
-      </div>
-
-      <div class="publication-item">
-        <h5>Motion-Oriented Compositional Neural Radiance Fields for Monocular Dynamic Human Modeling</h5>
-        <p class="authors">Jaehyeok Kim, Dongyoon Wee, Dan Xu</p>
-        <p class="pub-meta">
-          <span class="conference-name">ECCV 2024</span>
-          <a href="https://arxiv.org/abs/2407.11962" target="_blank" class="btn-paper">Paper</a>
-        </p>
-      </div>
-
-
-      <div class="publication-item">
-        <h5>ECLIPSE: Efficient Continual Learning in Panoptic Segmentation with Visual Prompt Tuning</h5>
-        <p class="authors">Beomyoung Kim, Joonsang Yu, Sung Ju Hwang</p>
-        <p class="pub-meta">
-          <span class="conference-name">CVPR 2024</span>
-          <a href="https://arxiv.org/abs/2403.20126" target="_blank" class="btn-paper">Paper</a>
-        </p>
-      </div>
-
-
-      <div class="publication-item">
-        <h5>Complete the Feature Space: Diffusion-Based Fictional ID Generation for Face Recognition</h5>
-        <p class="authors">Myeong-Yeon Yi, DongJae Lee, Naeun Ko, Yonghyun Jeong, Sang-goo Lee, Seunggyu Chang</p>
-        <p class="pub-meta">
-          <span class="conference-name">BMVC 2024</span>
-          <a href="https://bmvc2024.org/proceedings/323/" target="_blank" class="btn-paper">Paper</a>
-        </p>
-      </div>
-
-
-      <div class="publication-item">
-        <h5>ProxyDet: Synthesizing Proxy Novel Classes via Classwise Mixup for Open Vocabulary Object Detection</h5>
-        <p class="authors">Joonhyun Jeong, Geondo Park, Jayeon Yoo, Hyungsik Jung, Heesu Kim</p>
-        <p class="pub-meta">
-          <span class="conference-name">AAAI 2024</span>
-          <a href="https://arxiv.org/abs/2312.07266" target="_blank" class="btn-paper">Paper</a>
-        </p>
-      </div>
-
-
-      <div class="publication-item">
-        <h5>EResFD: Rediscovery of the Effectiveness of Standard Convolution for Lightweight Face Detection</h5>
-        <p class="authors">Joonhyun Jeong, Beomyoung Kim, Joonsang Yu, Youngjoon Yoo</p>
-        <p class="pub-meta">
-          <span class="conference-name">WACV 2024</span>
-          <a href="https://arxiv.org/abs/2204.01209" target="_blank" class="btn-paper">Paper</a>
-        </p>
-      </div>
-
-
-      <div class="publication-item">
-        <h5>SEFD: Learning to Distill Complex Pose and Occlusion</h5>
-        <p class="authors">ChangHee Yang, Kyeongbo Kong, SungJun Min, Dongyoon Wee, Ho-Deok Jang, Geonho Cha, SukJu Kang</p>
-        <p class="pub-meta">
-          <span class="conference-name">ICCV 2023</span>
-          <a href="https://openaccess.thecvf.com/content/ICCV2023/papers/Yang_SEFD_Learning_to_Distill_Complex_Pose_and_Occlusion_ICCV_2023_paper.pdf" target="_blank" class="btn-paper">Paper</a>
-        </p>
-      </div>
-
-
-      <div class="publication-item">
-        <h5>The Devil is in the Points: Weakly Semi-Supervised Instance Segmentation via Point-Guided Mask Representation</h5>
-        <p class="authors">Beomyoung Kim, Joonhyun Jeong, Dongyoon Han, Sung Ju Hwang</p>
-        <p class="pub-meta">
-          <span class="conference-name">CVPR 2023</span>
-          <a href="https://arxiv.org/abs/2303.15062" target="_blank" class="btn-paper">Paper</a>
-        </p>
-      </div>
-
-      <div class="publication-item">
-        <h5>Decomposed Cross-modal Distillation for RGB-based Temporal Action Detection</h5>
-        <p class="authors">Pilhyeon Lee, Taeoh Kim, Minho Shim, Dongyoon Wee, Hyeran Byun</p>
-        <p class="pub-meta">
-          <span class="conference-name">CVPR 2023</span>
-          <a href="https://arxiv.org/abs/2303.17285" target="_blank" class="btn-paper">Paper</a>
-        </p>
-      </div>
-
-
-      <div class="publication-item">
-        <h5>Exploring Temporally Dynamic Data Augmentation for Video Recognition</h5>
-        <p class="authors">Taeoh Kim, Jinhyung Kim, Minho Shim, Sangdoo Yun, Myunggu Kang, Dongyoon Wee, Sangyoun Lee</p>
-        <p class="pub-meta">
-          <span class="conference-name">ICLR 2023</span>
-          <span class="pub-badge">Spotlight</span>
-          <a href="https://openreview.net/pdf?id=fxjzKOdw9wb" target="_blank" class="btn-paper">Paper</a>
-        </p>
-      </div>
-
-
-      <div class="publication-item">
-        <h5>Frequency Selective Augmentation for Video Representation Learning</h5>
-        <p class="authors">Jinhyung Kim, Taeoh Kim, Minho Shim, Dongyoon Han, Dongyoon Wee, Junmo Kim</p>
-        <p class="pub-meta">
-          <span class="conference-name">AAAI 2023</span>
-          <span class="pub-badge">Oral</span>
-          <a href="https://arxiv.org/abs/2204.03865" target="_blank" class="btn-paper">Paper</a>
-        </p>
-      </div>
-
-
-      <div class="publication-item">
-        <h5>Detection Recovery in Online Multi-Object Tracking With Sparse Graph Tracker</h5>
-        <p class="authors">Jeongseok Hyun, Myunggu Kang, Dongyoon Wee, Dit-Yan Yeung</p>
-        <p class="pub-meta">
-          <span class="conference-name">WACV 2023</span>
-          <a href="https://arxiv.org/abs/2205.00968" target="_blank" class="btn-paper">Paper</a>
-        </p>
-      </div>
-
-
-      <div class="publication-item">
-        <h5>FingerprintNet: Synthesized Fingerprints for Generated Image Detection</h5>
-        <p class="authors">Yonghyun Jeong, Doyeon Kim, Youngmin Ro, Pyounggeon Kim, Jongwon Choi</p>
-        <p class="pub-meta">
-          <span class="conference-name">ECCV 2022</span>
-          <a href="https://www.ecva.net/papers/eccv_2022/papers_ECCV/papers/136740071.pdf" target="_blank" class="btn-paper">Paper</a>
-        </p>
-      </div>
-
-
-      <div class="publication-item">
-        <h5>Beyond Semantic to Instance Segmentation: Weakly-Supervised Instance Segmentation via Semantic Knowledge Transfer and Self-Refinement</h5>
-        <p class="authors">Beomyoung Kim, Youngjoon Yoo, Chaeeun Rhee, Junmo Kim</p>
-        <p class="pub-meta">
-          <span class="conference-name">CVPR 2022</span>
-          <a href="https://arxiv.org/abs/2109.09477" target="_blank" class="btn-paper">Paper</a>
-        </p>
-      </div>
-
-
-      <div class="publication-item">
-        <h5>TricubeNet: 2D Kernel-Based Object Representation for Weakly-Occluded Oriented Object Detection</h5>
-        <p class="authors">Beomyoung Kim, Janghyeon Lee, Sihaeng Lee, Doyeon Kim, Junmo Kim</p>
-        <p class="pub-meta">
-          <span class="conference-name">WACV 2022</span>
-          <a href="https://arxiv.org/abs/2104.11435" target="_blank" class="btn-paper">Paper</a>
-        </p>
-      </div>
-
-
-      <div class="publication-item">
-        <h5>ReAD: Reciprocal Attention Discriminator for Image-to-Video Re-Identification</h5>
-        <p class="authors">Minho Shim, Hsuan-I Ho, Jinhyung Kim, Dongyoon Wee</p>
-        <p class="pub-meta">
-          <span class="conference-name">ECCV 2020</span>
-          <a href="https://www.ecva.net/papers/eccv_2020/papers_ECCV/papers/123590324.pdf" target="_blank" class="btn-paper">Paper</a>
-        </p>
-      </div>
-
-
-      <div class="publication-item">
-        <h5>Regularization on Spatio-Temporally Smoothed Feature for Action Recognition</h5>
-        <p class="authors">Jinhyung Kim, Seunghwan Cha, Dongyoon Wee, Soonmin Bae, Junmo Kim</p>
-        <p class="pub-meta">
-          <span class="conference-name">CVPR 2020</span>
-          <a href="https://openaccess.thecvf.com/content_CVPR_2020/papers/Kim_Regularization_on_Spatio-Temporally_Smoothed_Feature_for_Action_Recognition_CVPR_2020_paper.pdf" target="_blank" class="btn-paper">Paper</a>
-        </p>
-      </div>
-
-    </section>
-  </div>
-
-<button id="topButton" class="btn btn-primary">
-    <i class="bi bi-arrow-up"></i>
-  </button>
-
-  <footer id="footer" class="footer mt-3 py-3 text-center">
-    <div class="container">
-      <hr style="border: none; height: 2px; background: linear-gradient(90deg, #00FF00, transparent); margin-bottom: 10px;">
-      <p class="mb-0">
-        &copy;
-        <span style="color: #00FF00;">Made by Taeoh Kim</span>
-        | Last Update: <span style="color: #00FF00;">2026-07-07</span>
-      </p>
     </div>
+  </header>
+
+  <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile Navigation">
+    <a href="index.html#about">About</a>
+    <a href="index.html#career">Focus &amp; Career</a>
+    <a href="index.html#news">News</a>
+    <a href="index.html#publications">Publications</a>
+    <a href="publications.html" class="active">NC Vision Team</a>
+  </nav>
+
+  <main>
+    <section class="team-hero" id="team-hero">
+      <div class="eyebrow">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        NAVER Cloud Corporation · Vision Team
+      </div>
+      <h1 class="team-title">Research in <span>NAVER Cloud Vision</span></h1>
+      <p class="team-desc">
+        NAVER Cloud Vision Team conducts research across a wide range of Computer Vision and Machine Learning areas, including Human, 3D/4D, Perception, Image/Video Understanding, Image/Video Generation, Multimodal LLMs, and Safety.
+      </p>
+      <div class="area-tags" id="area-tags"></div>
+    </section>
+
+    <section aria-label="Team Publications Explorer">
+      <div class="controls-panel">
+        <div class="search-row">
+          <div class="search-box">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" id="pub-search" placeholder="Search title, author, venue, or year (e.g., Diffusion, CVPR, Gaussian, Taeoh)...">
+          </div>
+          <span class="pub-counter" id="pub-counter">Showing 37 of 37 papers</span>
+        </div>
+        <div class="filter-chips" id="venue-chips"></div>
+      </div>
+
+      <div id="pub-container"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <strong>Taeoh Kim</strong> · NAVER Cloud Vision · Last Updated 2026-12-30</p>
   </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <button id="top-btn" aria-label="Back to top">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+  </button>
+
   <script>
-    document.getElementById('topButton').addEventListener('click', function() {
-        window.scrollTo({
-        top: 0,
-        behavior: 'smooth'
+    // =========================================================================
+    // 1. NAVER Cloud Vision Publications Data (All 37 Papers)
+    // =========================================================================
+    const TEAM_PUBLICATIONS = [
+      {
+        year: 2026,
+        title: 'Less Supervision, Better Generalization: Weakly Supervised Fake Region Localization in Diffusion-Edited Images',
+        authors: 'Junhee Lee, Donghyeon Jeon, Taeoh Kim, Beomyoung Kim, MyeongAh Cho',
+        venue: 'NeurIPS 2026',
+        venueKey: 'NeurIPS',
+        area: 'Safety',
+        paper: 'https://arxiv.org/abs/2609.36882'
+      },
+      {
+        year: 2026,
+        title: 'Video-Oasis: Rethinking Evaluation of Video Understanding',
+        authors: 'Geuntaek Lim, Minho Shim, Sungjune Park, Jaeyun Lee, Inwoong Lee, Taeoh Kim, Dongyoon Wee, Yukyung Choi',
+        venue: 'ECCV 2026',
+        venueKey: 'ECCV',
+        area: 'Media Understanding',
+        paper: 'https://arxiv.org/abs/2603.29616'
+      },
+      {
+        year: 2026,
+        title: "Why Can't I Open My Drawer? Mitigating Object-Driven Shortcuts in Zero-Shot Compositional Action Recognition",
+        authors: 'Geo Ahn, Inwoong Lee, Taeoh Kim, Minho Shim, Dongyoon Wee, Jinwoo Choi',
+        venue: 'ECCV 2026',
+        venueKey: 'ECCV',
+        area: 'Media Understanding',
+        paper: 'https://arxiv.org/abs/2601.16211'
+      },
+      {
+        year: 2026,
+        title: 'Learning from Adversity: Semantic-Aware Mask Refinement through Adversarial Perturbation',
+        authors: 'Beomyoung Kim, Sung Ju Hwang',
+        venue: 'ECCV 2026',
+        venueKey: 'ECCV',
+        area: 'Perception',
+        paper: null
+      },
+      {
+        year: 2026,
+        title: 'SpatialBoost: Enhancing Visual Representation through Language-Guided Reasoning',
+        authors: 'Byungwoo Jeon, Dongyoung Kim, Huiwon Jang, Insoo Kim, Jinwoo Shin',
+        venue: 'ECCV 2026',
+        venueKey: 'ECCV',
+        area: 'Multimodal LLMs',
+        paper: 'https://arxiv.org/abs/2603.22057'
+      },
+      {
+        year: 2026,
+        title: 'SeaCache: Spectral-Evolution-Aware Cache for Accelerating Diffusion Models',
+        authors: 'Jiwoo Chung, Sangeek Hyun, MinKyu Lee, Byeongju Han, Geonho Cha, Dongyoon Wee, Youngjun Hong, Jae-Pil Heo',
+        venue: 'CVPR 2026',
+        venueKey: 'CVPR',
+        badge: 'Best Paper Finalist',
+        area: 'Generation',
+        paper: 'https://arxiv.org/abs/2602.18993'
+      },
+      {
+        year: 2026,
+        title: 'Decomposed Attention Fusion in MLLMs for Training-Free Video Reasoning Segmentation',
+        authors: 'Su Ho Han, Jeongseok Hyun, Pilhyeon Lee, Minho Shim, Dongyoon Wee, Seon Joo Kim',
+        venue: 'ICLR 2026',
+        venueKey: 'ICLR',
+        area: 'Multimodal LLMs',
+        paper: 'https://arxiv.org/abs/2510.19592'
+      },
+      {
+        year: 2025,
+        title: 'ZIM: Zero-Shot Image Matting for Anything',
+        authors: 'Beomyoung Kim, Chanyong Shin, Joonhyun Jeong, Hyungsik Jung, Se-Yun Lee, Sewhan Chun, Dong-Hyun Hwang, Joonsang Yu',
+        venue: 'ICCV 2025',
+        venueKey: 'ICCV',
+        badge: 'Highlight',
+        area: 'Perception',
+        paper: 'https://arxiv.org/abs/2411.00626'
+      },
+      {
+        year: 2025,
+        title: 'Humans as a Calibration Pattern: Dynamic 3D Scene Reconstruction from Unsynchronized and Uncalibrated Videos',
+        authors: 'Changwoon Choi, Jeongjun Kim, Geonho Cha, Minkwan Kim, Dongyoon Wee, Young Min Kim',
+        venue: 'ICCV 2025',
+        venueKey: 'ICCV',
+        area: 'Human & 3D/4D',
+        paper: 'https://arxiv.org/abs/2412.19089'
+      },
+      {
+        year: 2025,
+        title: 'Multi-Granular Spatio-Temporal Token Merging for Training-Free Acceleration of Video LLMs',
+        authors: 'Jeongseok Hyun, Sukjun Hwang, Su Ho Han, Taeoh Kim, Inwoong Lee, Dongyoon Wee, Joon-Young Lee, Seon Joo Kim, Minho Shim',
+        venue: 'ICCV 2025',
+        venueKey: 'ICCV',
+        area: 'Multimodal LLMs',
+        paper: 'https://arxiv.org/abs/2507.07990'
+      },
+      {
+        year: 2025,
+        title: 'Prototypes are Balanced Units for Efficient and Effective Partially Relevant Video Retrieval',
+        authors: 'Wonjun Moon, Cheol-Ho Cho, Woojin Jun, Taeoh Kim, Inwoong Lee, Dongyoon Wee, Minho Shim, Jae-Pil Heo',
+        venue: 'ICCV 2025',
+        venueKey: 'ICCV',
+        area: 'Media Understanding',
+        paper: 'https://arxiv.org/abs/2504.13035'
+      },
+      {
+        year: 2025,
+        title: 'CoMoGaussian: Continuous Motion-Aware Gaussian Splatting from Motion-Blurred Images',
+        authors: 'Jungho Lee, DongHyeong Kim, Dogyoon Lee, Suhwan Cho, Minhyeok Lee, Wonjoon Lee, Taeoh Kim, Dongyoon Wee, Sangyoun Lee',
+        venue: 'ICCV 2025',
+        venueKey: 'ICCV',
+        area: 'Human & 3D/4D',
+        paper: 'https://arxiv.org/abs/2503.05332'
+      },
+      {
+        year: 2025,
+        title: 'Group-wise Scaling and Orthogonal Decomposition for Domain-Invariant Feature Extraction in Face Anti-Spoofing',
+        authors: 'Seungjin Jung, Kanghee Lee, Yonghyun Jeong, Haeun Noh, Jungmin Lee, Jongwon Choi',
+        venue: 'ICCV 2025',
+        venueKey: 'ICCV',
+        area: 'Safety',
+        paper: 'https://arxiv.org/abs/2507.04006'
+      },
+      {
+        year: 2025,
+        title: 'Beyond Spatial Frequency: Pixel-wise Temporal Frequency-based Deepfake Video Detection',
+        authors: 'Taehoon Kim, Jongwook Choi, Yonghyun Jeong, Haeun Noh, Jaejun Yoo, Seungryul Baek, Jongwon Choi',
+        venue: 'ICCV 2025',
+        venueKey: 'ICCV',
+        area: 'Safety',
+        paper: 'https://arxiv.org/abs/2507.02398'
+      },
+      {
+        year: 2025,
+        title: 'ControlFace: Harnessing Facial Parametric Control for Face Rigging',
+        authors: 'Wooseok Jang, Youngjun Hong, Gunho Cha, Seungryong Kim',
+        venue: 'CVPR 2025',
+        venueKey: 'CVPR',
+        area: 'Human & 3D/4D',
+        paper: 'https://arxiv.org/abs/2412.01160'
+      },
+      {
+        year: 2025,
+        title: 'CoCoGaussian: Leveraging Circle of Confusion for Gaussian Splatting from Defocused Images',
+        authors: 'Jungho Lee, Suhwan Cho, Taeoh Kim, Ho-Deok Jang, Minhyeok Lee, Geonho Cha, Dongyoon Wee, Dogyoon Lee, Sangyoun Lee',
+        venue: 'CVPR 2025',
+        venueKey: 'CVPR',
+        area: 'Human & 3D/4D',
+        paper: 'https://arxiv.org/abs/2412.16028'
+      },
+      {
+        year: 2025,
+        title: 'Playing the Fool: Jailbreaking LLMs and Multimodal LLMs with Out-of-Distribution Strategy',
+        authors: 'Joonhyun Jeong, Seyun Bae, Yeonsung Jung, Jaeryong Hwang, Eunho Yang',
+        venue: 'CVPR 2025',
+        venueKey: 'CVPR',
+        area: 'Safety',
+        paper: 'https://arxiv.org/abs/2503.20823'
+      },
+      {
+        year: 2025,
+        title: 'SpoofFusion: Synthetic image generation with Text-to-Image Models for Face Anti-Spoofing',
+        authors: 'Naeun Ko, Yonghyun Jeong, Jongchul Ye',
+        venue: 'WACV 2025',
+        venueKey: 'WACV',
+        area: 'Safety',
+        paper: 'https://openaccess.thecvf.com/content/WACV2025/papers/Ko_Text-to-Image_Synthesis_for_Domain_Generalization_in_Face_Anti-Spoofing_WACV_2025_paper.pdf'
+      },
+      {
+        year: 2024,
+        title: 'Towards Multi-Domain Learning for Generalizable Video Anomaly Detection',
+        authors: 'MyeongAh Cho, Taeoh Kim, Minho Shim, Dongyoon Wee, Sangyoun Lee',
+        venue: 'NeurIPS 2024',
+        venueKey: 'NeurIPS',
+        area: 'Safety',
+        paper: 'https://openreview.net/pdf?id=ywEQkCmImh'
+      },
+      {
+        year: 2024,
+        title: 'Classification Matters: Improving Video Action Detection with Class-Specific Attention',
+        authors: 'Jinsung Lee, Taeoh Kim, Inwoong Lee, Minho Shim, Dongyoon Wee, Minsu Cho, Suha Kwak',
+        venue: 'ECCV 2024',
+        venueKey: 'ECCV',
+        badge: 'Oral',
+        area: 'Media Understanding',
+        paper: 'https://arxiv.org/abs/2407.19698'
+      },
+      {
+        year: 2024,
+        title: 'Regularizing Dynamic Radiance Fields with Kinematic Fields',
+        authors: 'Woobin Im, Geonho Cha, Sebin Lee, Jumin Lee, Juhyeong Seon, Dongyoon Wee, Sung-Eui Yoon',
+        venue: 'ECCV 2024',
+        venueKey: 'ECCV',
+        area: 'Human & 3D/4D',
+        paper: 'https://arxiv.org/abs/2407.14059'
+      },
+      {
+        year: 2024,
+        title: 'Motion-Oriented Compositional Neural Radiance Fields for Monocular Dynamic Human Modeling',
+        authors: 'Jaehyeok Kim, Dongyoon Wee, Dan Xu',
+        venue: 'ECCV 2024',
+        venueKey: 'ECCV',
+        area: 'Human & 3D/4D',
+        paper: 'https://arxiv.org/abs/2407.11962'
+      },
+      {
+        year: 2024,
+        title: 'ECLIPSE: Efficient Continual Learning in Panoptic Segmentation with Visual Prompt Tuning',
+        authors: 'Beomyoung Kim, Joonsang Yu, Sung Ju Hwang',
+        venue: 'CVPR 2024',
+        venueKey: 'CVPR',
+        area: 'Perception',
+        paper: 'https://arxiv.org/abs/2403.20126'
+      },
+      {
+        year: 2024,
+        title: 'Complete the Feature Space: Diffusion-Based Fictional ID Generation for Face Recognition',
+        authors: 'Myeong-Yeon Yi, DongJae Lee, Naeun Ko, Yonghyun Jeong, Sang-goo Lee, Seunggyu Chang',
+        venue: 'BMVC 2024',
+        venueKey: 'Other',
+        area: 'Generation',
+        paper: 'https://bmvc2024.org/proceedings/323/'
+      },
+      {
+        year: 2024,
+        title: 'ProxyDet: Synthesizing Proxy Novel Classes via Classwise Mixup for Open Vocabulary Object Detection',
+        authors: 'Joonhyun Jeong, Geondo Park, Jayeon Yoo, Hyungsik Jung, Heesu Kim',
+        venue: 'AAAI 2024',
+        venueKey: 'AAAI',
+        area: 'Perception',
+        paper: 'https://arxiv.org/abs/2312.07266'
+      },
+      {
+        year: 2024,
+        title: 'EResFD: Rediscovery of the Effectiveness of Standard Convolution for Lightweight Face Detection',
+        authors: 'Joonhyun Jeong, Beomyoung Kim, Joonsang Yu, Youngjoon Yoo',
+        venue: 'WACV 2024',
+        venueKey: 'WACV',
+        area: 'Perception',
+        paper: 'https://arxiv.org/abs/2204.01209'
+      },
+      {
+        year: 2023,
+        title: 'SEFD: Learning to Distill Complex Pose and Occlusion',
+        authors: 'ChangHee Yang, Kyeongbo Kong, SungJun Min, Dongyoon Wee, Ho-Deok Jang, Geonho Cha, SukJu Kang',
+        venue: 'ICCV 2023',
+        venueKey: 'ICCV',
+        area: 'Human & 3D/4D',
+        paper: 'https://openaccess.thecvf.com/content/ICCV2023/papers/Yang_SEFD_Learning_to_Distill_Complex_Pose_and_Occlusion_ICCV_2023_paper.pdf'
+      },
+      {
+        year: 2023,
+        title: 'The Devil is in the Points: Weakly Semi-Supervised Instance Segmentation via Point-Guided Mask Representation',
+        authors: 'Beomyoung Kim, Joonhyun Jeong, Dongyoon Han, Sung Ju Hwang',
+        venue: 'CVPR 2023',
+        venueKey: 'CVPR',
+        area: 'Perception',
+        paper: 'https://arxiv.org/abs/2303.15062'
+      },
+      {
+        year: 2023,
+        title: 'Decomposed Cross-modal Distillation for RGB-based Temporal Action Detection',
+        authors: 'Pilhyeon Lee, Taeoh Kim, Minho Shim, Dongyoon Wee, Hyeran Byun',
+        venue: 'CVPR 2023',
+        venueKey: 'CVPR',
+        area: 'Media Understanding',
+        paper: 'https://arxiv.org/abs/2303.17285'
+      },
+      {
+        year: 2023,
+        title: 'Exploring Temporally Dynamic Data Augmentation for Video Recognition',
+        authors: 'Taeoh Kim, Jinhyung Kim, Minho Shim, Sangdoo Yun, Myunggu Kang, Dongyoon Wee, Sangyoun Lee',
+        venue: 'ICLR 2023',
+        venueKey: 'ICLR',
+        badge: 'Spotlight',
+        area: 'Media Understanding',
+        paper: 'https://openreview.net/pdf?id=fxjzKOdw9wb'
+      },
+      {
+        year: 2023,
+        title: 'Frequency Selective Augmentation for Video Representation Learning',
+        authors: 'Jinhyung Kim, Taeoh Kim, Minho Shim, Dongyoon Han, Dongyoon Wee, Junmo Kim',
+        venue: 'AAAI 2023',
+        venueKey: 'AAAI',
+        badge: 'Oral',
+        area: 'Media Understanding',
+        paper: 'https://arxiv.org/abs/2204.03865'
+      },
+      {
+        year: 2023,
+        title: 'Detection Recovery in Online Multi-Object Tracking With Sparse Graph Tracker',
+        authors: 'Jeongseok Hyun, Myunggu Kang, Dongyoon Wee, Dit-Yan Yeung',
+        venue: 'WACV 2023',
+        venueKey: 'WACV',
+        area: 'Perception',
+        paper: 'https://arxiv.org/abs/2205.00968'
+      },
+      {
+        year: 2022,
+        title: 'FingerprintNet: Synthesized Fingerprints for Generated Image Detection',
+        authors: 'Yonghyun Jeong, Doyeon Kim, Youngmin Ro, Pyounggeon Kim, Jongwon Choi',
+        venue: 'ECCV 2022',
+        venueKey: 'ECCV',
+        area: 'Safety',
+        paper: 'https://www.ecva.net/papers/eccv_2022/papers_ECCV/papers/136740071.pdf'
+      },
+      {
+        year: 2022,
+        title: 'Beyond Semantic to Instance Segmentation: Weakly-Supervised Instance Segmentation via Semantic Knowledge Transfer and Self-Refinement',
+        authors: 'Beomyoung Kim, Youngjoon Yoo, Chaeeun Rhee, Junmo Kim',
+        venue: 'CVPR 2022',
+        venueKey: 'CVPR',
+        area: 'Perception',
+        paper: 'https://arxiv.org/abs/2109.09477'
+      },
+      {
+        year: 2022,
+        title: 'TricubeNet: 2D Kernel-Based Object Representation for Weakly-Occluded Oriented Object Detection',
+        authors: 'Beomyoung Kim, Janghyeon Lee, Sihaeng Lee, Doyeon Kim, Junmo Kim',
+        venue: 'WACV 2022',
+        venueKey: 'WACV',
+        area: 'Perception',
+        paper: 'https://arxiv.org/abs/2104.11435'
+      },
+      {
+        year: 2020,
+        title: 'ReAD: Reciprocal Attention Discriminator for Image-to-Video Re-Identification',
+        authors: 'Minho Shim, Hsuan-I Ho, Jinhyung Kim, Dongyoon Wee',
+        venue: 'ECCV 2020',
+        venueKey: 'ECCV',
+        area: 'Media Understanding',
+        paper: 'https://www.ecva.net/papers/eccv_2020/papers_ECCV/papers/123590324.pdf'
+      },
+      {
+        year: 2020,
+        title: 'Regularization on Spatio-Temporally Smoothed Feature for Action Recognition',
+        authors: 'Jinhyung Kim, Seunghwan Cha, Dongyoon Wee, Soonmin Bae, Junmo Kim',
+        venue: 'CVPR 2020',
+        venueKey: 'CVPR',
+        area: 'Media Understanding',
+        paper: 'https://openaccess.thecvf.com/content_CVPR_2020/papers/Kim_Regularization_on_Spatio-Temporally_Smoothed_Feature_for_Action_Recognition_CVPR_2020_paper.pdf'
+      }
+    ];
+
+    const RESEARCH_AREAS = [
+      'All Areas',
+      'Media Understanding',
+      'Multimodal LLMs',
+      'Human & 3D/4D',
+      'Perception',
+      'Generation',
+      'Safety'
+    ];
+
+    const VENUE_FILTERS = [
+      { id: 'all', label: 'All Venues' },
+      { id: 'award', label: '★ Awards & Highlights' },
+      { id: 'CVPR', label: 'CVPR' },
+      { id: 'ICCV', label: 'ICCV' },
+      { id: 'ECCV', label: 'ECCV' },
+      { id: 'NeurIPS', label: 'NeurIPS' },
+      { id: 'ICLR', label: 'ICLR' },
+      { id: 'AAAI', label: 'AAAI' },
+      { id: 'WACV', label: 'WACV' }
+    ];
+
+    let activeArea = 'All Areas';
+    let activeVenue = 'all';
+    let searchQuery = '';
+
+    function renderAreaTags() {
+      const wrap = document.getElementById('area-tags');
+      wrap.innerHTML = RESEARCH_AREAS.map(area => {
+        const count = area === 'All Areas'
+          ? TEAM_PUBLICATIONS.length
+          : TEAM_PUBLICATIONS.filter(p => p.area === area).length;
+        return `<button class="area-tag${activeArea === area ? ' active' : ''}" data-area="${area}">${area} · ${count}</button>`;
+      }).join('');
+
+      wrap.querySelectorAll('.area-tag').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeArea = btn.dataset.area;
+          renderAreaTags();
+          renderPublications();
         });
+      });
+    }
+
+    function renderVenueChips() {
+      const wrap = document.getElementById('venue-chips');
+      wrap.innerHTML = VENUE_FILTERS.map(f => `
+        <button class="chip${activeVenue === f.id ? ' active' : ''}" data-venue="${f.id}">${f.label}</button>
+      `).join('');
+
+      wrap.querySelectorAll('.chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeVenue = btn.dataset.venue;
+          renderVenueChips();
+          renderPublications();
+        });
+      });
+    }
+
+    function highlightSelf(authors) {
+      return authors.replace(/(Taeoh Kim)/g, '<span class="me">$1</span>');
+    }
+
+    function renderPublications() {
+      const container = document.getElementById('pub-container');
+      const counter = document.getElementById('pub-counter');
+      const q = searchQuery.trim().toLowerCase();
+
+      const filtered = TEAM_PUBLICATIONS.filter(pub => {
+        if (activeArea !== 'All Areas' && pub.area !== activeArea) return false;
+        if (activeVenue === 'award' && !pub.badge) return false;
+        if (activeVenue !== 'all' && activeVenue !== 'award' && pub.venueKey !== activeVenue) return false;
+        if (q) {
+          const hay = `${pub.title} ${pub.authors} ${pub.venue} ${pub.year} ${pub.area} ${pub.badge || ''}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      counter.textContent = `Showing ${filtered.length} of ${TEAM_PUBLICATIONS.length} papers`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="empty-state">No publications matched your filter. Try clearing the search or resetting filters.</div>`;
+        return;
+      }
+
+      const byYear = filtered.reduce((acc, pub) => {
+        (acc[pub.year] = acc[pub.year] || []).push(pub);
+        return acc;
+      }, {});
+
+      const years = Object.keys(byYear).sort((a, b) => Number(b) - Number(a));
+      container.innerHTML = years.map(year => `
+        <div class="year-group">
+          <div class="year-divider">
+            <span class="year-label">${year}</span>
+            <span class="year-count">(${byYear[year].length})</span>
+            <span class="year-line"></span>
+          </div>
+          <div class="pub-list">
+            ${byYear[year].map(pub => `
+              <article class="pub-card">
+                <div class="pub-body">
+                  <div class="pub-badges">
+                    <span class="badge badge-venue">${pub.venue}</span>
+                    ${pub.badge ? `<span class="badge badge-award">★ ${pub.badge}</span>` : ''}
+                    <span class="badge badge-area">${pub.area}</span>
+                  </div>
+                  <h2 class="pub-title">${pub.title}</h2>
+                  <p class="pub-authors">${highlightSelf(pub.authors)}</p>
+                </div>
+                <div class="pub-action">
+                  ${pub.paper
+                    ? `<a class="pub-link" href="${pub.paper}" target="_blank" rel="noopener">Paper ↗</a>`
+                    : `<span class="pub-link-muted">Coming Soon</span>`
+                  }
+                </div>
+              </article>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('pub-search').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderPublications();
     });
+
+    // Theme, Mobile Menu, Spotlight, Scroll Progress & Canvas
+    const htmlEl = document.documentElement;
+    function applyTheme(theme) {
+      htmlEl.setAttribute('data-theme', theme);
+      localStorage.setItem('taeoh-theme', theme);
+      document.getElementById('icon-sun').style.display = theme === 'dark' ? 'block' : 'none';
+      document.getElementById('icon-moon').style.display = theme === 'dark' ? 'none' : 'block';
+    }
+    applyTheme(localStorage.getItem('taeoh-theme') || 'dark');
+
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      applyTheme(htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    });
+
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    menuToggle.addEventListener('click', () => mobileDrawer.classList.toggle('open'));
+
+    const heroCard = document.getElementById('team-hero');
+    heroCard.addEventListener('mousemove', (e) => {
+      const rect = heroCard.getBoundingClientRect();
+      heroCard.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+      heroCard.style.setProperty('--my', `${e.clientY - rect.top}px`);
+    });
+
+    const progressEl = document.getElementById('scroll-progress');
+    const topBtn = document.getElementById('top-btn');
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      progressEl.style.width = docHeight > 0 ? `${(scrollTop / docHeight) * 100}%` : '0%';
+      topBtn.classList.toggle('show', scrollTop > 420);
+    }, { passive: true });
+
+    topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    (function initFlowCanvas() {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const canvas = document.getElementById('flow-canvas');
+      const ctx = canvas.getContext('2d');
+      let w = 0, h = 0, nodes = [];
+      const mouse = { x: -999, y: -999 };
+
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+        const count = Math.min(42, Math.floor((w * h) / 30000));
+        nodes = Array.from({ length: count }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 0.42,
+          vy: (Math.random() - 0.5) * 0.42,
+          r: Math.random() * 1.5 + 1.1
+        }));
+      }
+
+      window.addEventListener('resize', resize);
+      window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
+      resize();
+
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        const isDark = htmlEl.getAttribute('data-theme') !== 'light';
+        const dotColor = isDark ? 'rgba(46, 229, 157, 0.32)' : 'rgba(0, 168, 76, 0.24)';
+        const lineRgb = isDark ? '56, 189, 248' : '2, 132, 199';
+
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          n.x += n.vx;
+          n.y += n.vy;
+          if (n.x < 0 || n.x > w) n.vx *= -1;
+          if (n.y < 0 || n.y > h) n.vy *= -1;
+
+          const dxm = n.x - mouse.x;
+          const dym = n.y - mouse.y;
+          const distM = Math.hypot(dxm, dym);
+          if (distM < 130 && distM > 1) {
+            n.x += (dxm / distM) * 0.55;
+            n.y += (dym / distM) * 0.55;
+          }
+
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+          ctx.fillStyle = dotColor;
+          ctx.fill();
+
+          for (let j = i + 1; j < nodes.length; j++) {
+            const m = nodes[j];
+            const dist = Math.hypot(n.x - m.x, n.y - m.y);
+            if (dist < 140) {
+              const alpha = (1 - dist / 140) * (isDark ? 0.13 : 0.09);
+              ctx.beginPath();
+              ctx.moveTo(n.x, n.y);
+              ctx.lineTo(m.x, m.y);
+              ctx.strokeStyle = `rgba(${lineRgb}, ${alpha.toFixed(3)})`;
+              ctx.lineWidth = 1;
+              ctx.stroke();
+            }
+          }
+        }
+        requestAnimationFrame(draw);
+      }
+      requestAnimationFrame(draw);
+    })();
+
+    renderAreaTags();
+    renderVenueChips();
+    renderPublications();
   </script>
 </body>
 </html>

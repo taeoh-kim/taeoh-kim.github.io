@@ -1,535 +1,1983 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Taeoh Kim</title>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.3/font/bootstrap-icons.css">
-  <link rel="stylesheet" href="style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Taeoh Kim — Applied AI Scientist &amp; Technical Lead</title>
+  <meta name="description" content="Taeoh Kim — Applied AI Scientist, Technical Lead of Vision Team at NAVER Cloud Corporation. Ph.D. in Electronic Engineering, Yonsei University.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-67YTF6PKNH"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-
     gtag('config', 'G-67YTF6PKNH');
   </script>
+  <style>
+    :root {
+      --bg: #080b10;
+      --bg-elevated: #0d121a;
+      --surface: rgba(16, 23, 34, 0.76);
+      --surface-solid: #111824;
+      --surface-hover: #172131;
+      --border: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(3, 199, 90, 0.38);
+      --text-primary: #f1f5f9;
+      --text-secondary: #a1b0c4;
+      --text-muted: #64748b;
+      --accent: #03c75a;
+      --accent-bright: #2ee59d;
+      --accent-soft: rgba(3, 199, 90, 0.12);
+      --accent-cyan: #38bdf8;
+      --cyan-soft: rgba(56, 189, 248, 0.12);
+      --award: #f43f5e;
+      --award-soft: rgba(244, 63, 94, 0.15);
+      --gold: #f59e0b;
+      --gold-soft: rgba(245, 158, 11, 0.14);
+      --nav-bg: rgba(8, 11, 16, 0.76);
+      --shadow-card: 0 12px 36px rgba(0, 0, 0, 0.34);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-pill: 999px;
+      --max-w: 1080px;
+      --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    [data-theme="light"] {
+      --bg: #f5f7fb;
+      --bg-elevated: #ffffff;
+      --surface: rgba(255, 255, 255, 0.88);
+      --surface-solid: #ffffff;
+      --surface-hover: #f1f5f9;
+      --border: rgba(15, 23, 42, 0.10);
+      --border-strong: rgba(0, 168, 76, 0.38);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent: #00a84c;
+      --accent-bright: #008c3e;
+      --accent-soft: rgba(0, 168, 76, 0.10);
+      --accent-cyan: #0284c7;
+      --cyan-soft: rgba(2, 132, 199, 0.10);
+      --award: #e11d48;
+      --award-soft: rgba(225, 29, 72, 0.10);
+      --gold: #d97706;
+      --gold-soft: rgba(217, 119, 6, 0.11);
+      --nav-bg: rgba(245, 247, 251, 0.84);
+      --shadow-card: 0 10px 30px rgba(15, 23, 42, 0.06);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg);
+      color: var(--text-primary);
+      line-height: 1.68;
+      font-size: 15.5px;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    /* Ambient Spatio-Temporal Canvas */
+    #flow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.72;
+    }
+
+    /* Subtle Ambient Radial Glow */
+    .ambient-glow {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 14% 12%, rgba(3, 199, 90, 0.09), transparent 36%),
+        radial-gradient(circle at 86% 24%, rgba(56, 189, 248, 0.07), transparent 38%);
+    }
+
+    [data-theme="light"] .ambient-glow {
+      background:
+        radial-gradient(circle at 14% 12%, rgba(0, 168, 76, 0.08), transparent 40%),
+        radial-gradient(circle at 86% 24%, rgba(2, 132, 199, 0.06), transparent 42%);
+    }
+
+    /* Scroll Progress Bar */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2.5px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-cyan));
+      z-index: 1000;
+      transition: width 0.08s linear;
+    }
+
+    a {
+      color: var(--accent-bright);
+      text-decoration: none;
+      transition: color 0.2s ease, opacity 0.2s ease;
+    }
+
+    a:hover {
+      color: var(--accent-cyan);
+    }
+
+    /* Top Navigation */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: var(--nav-bg);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 66px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.12rem;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+    }
+
+    .brand:hover {
+      color: var(--text-primary);
+    }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    .brand-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      padding: 2px 7px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 7px 13px;
+      border-radius: var(--radius-pill);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text-primary);
+      background: var(--accent-soft);
+    }
+
+    .nav-links a.active {
+      color: var(--accent-bright);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .menu-toggle {
+      display: none;
+    }
+
+    /* Mobile Nav Drawer */
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      top: 66px;
+      left: 0;
+      right: 0;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px 20px;
+      z-index: 99;
+      box-shadow: var(--shadow-card);
+    }
+
+    .mobile-drawer.open {
+      display: block;
+      animation: slideDown 0.22s ease;
+    }
+
+    .mobile-drawer a {
+      display: block;
+      padding: 11px 12px;
+      border-radius: 10px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .mobile-drawer a:hover,
+    .mobile-drawer a.active {
+      color: var(--accent-bright);
+      background: var(--accent-soft);
+    }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Main Container */
+    main {
+      position: relative;
+      z-index: 1;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 44px 24px 80px;
+    }
+
+    section {
+      margin-bottom: 72px;
+    }
+
+    /* Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Hero Section */
+    .hero-card {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.35fr 0.75fr;
+      gap: 40px;
+      align-items: center;
+      padding: 40px;
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(520px circle at var(--mx, 20%) var(--my, 20%), rgba(3, 199, 90, 0.08), transparent 60%);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent-bright);
+      background: var(--accent-soft);
+      border: 1px solid var(--border-strong);
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 18px;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-bright);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(46, 229, 157, 0.65); }
+      70% { box-shadow: 0 0 0 8px rgba(46, 229, 157, 0); }
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 4.4vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+    }
+
+    .hero-title .gradient-name {
+      background: linear-gradient(120deg, var(--text-primary) 25%, var(--accent-bright) 72%, var(--accent-cyan) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-role {
+      font-size: 1.06rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+    }
+
+    .hero-role span {
+      color: var(--accent-bright);
+      font-weight: 600;
+    }
+
+    .hero-bio {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      margin-bottom: 12px;
+      max-width: 60ch;
+    }
+
+    .hero-bio strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .intern-callout {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 18px 0 24px;
+      padding: 12px 15px;
+      border-radius: var(--radius-md);
+      background: var(--cyan-soft);
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      font-size: 0.89rem;
+      color: var(--text-secondary);
+    }
+
+    .intern-callout strong {
+      color: var(--text-primary);
+    }
+
+    .intern-icon {
+      color: var(--accent-cyan);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--border-strong);
+      color: var(--accent-bright);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #04130a;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-bright);
+      border-color: var(--accent-bright);
+      color: #04130a;
+    }
+
+    /* Profile Frame (Computer Vision Viewfinder aesthetic) */
+    .hero-visual {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .profile-frame {
+      position: relative;
+      width: 248px;
+      max-width: 100%;
+      aspect-ratio: 1 / 1;
+      padding: 10px;
+      border-radius: 22px;
+      background: linear-gradient(145deg, rgba(3, 199, 90, 0.22), rgba(56, 189, 248, 0.14));
+      border: 1px solid var(--border-strong);
+    }
+
+    /* Viewfinder corner brackets */
+    .profile-frame::before,
+    .profile-frame::after {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-color: var(--accent-bright);
+      border-style: solid;
+      pointer-events: none;
+    }
+
+    .profile-frame::before {
+      top: -4px;
+      left: -4px;
+      border-width: 2.5px 0 0 2.5px;
+      border-radius: 6px 0 0 0;
+    }
+
+    .profile-frame::after {
+      bottom: -4px;
+      right: -4px;
+      border-width: 0 2.5px 2.5px 0;
+      border-radius: 0 0 6px 0;
+    }
+
+    .profile-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      border-radius: 15px;
+      display: block;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .profile-frame:hover img {
+      transform: scale(1.03);
+    }
+
+    .frame-telemetry {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 248px;
+      max-width: 100%;
+      padding: 7px 12px;
+      border-radius: 10px;
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .frame-telemetry span:first-child {
+      color: var(--accent-bright);
+    }
+
+    /* Section Headings */
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-bright);
+      margin-bottom: 4px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 2.6vw, 1.95rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+    }
+
+    /* Bento Overview: Trajectory & Research Focus */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 18px;
+    }
+
+    .panel {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .panel h3 {
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .career-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: relative;
+      padding-left: 18px;
+    }
+
+    .career-list::before {
+      content: "";
+      position: absolute;
+      left: 4px;
+      top: 8px;
+      bottom: 8px;
+      width: 1.5px;
+      background: linear-gradient(180deg, var(--accent), var(--border));
+    }
+
+    .career-item {
+      position: relative;
+    }
+
+    .career-item::before {
+      content: "";
+      position: absolute;
+      left: -18px;
+      top: 7px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--bg-elevated);
+      border: 2px solid var(--accent-bright);
+    }
+
+    .career-item:first-child::before {
+      background: var(--accent-bright);
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    .career-role {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+    }
+
+    .career-org {
+      font-size: 0.87rem;
+      color: var(--text-secondary);
+    }
+
+    .career-meta {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .topic-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .topic-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: left;
+      width: 100%;
+    }
+
+    .topic-pill:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-hover);
+      transform: translateX(4px);
+    }
+
+    .topic-name {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      display: block;
+    }
+
+    .topic-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .topic-count {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--accent-bright);
+      background: var(--accent-soft);
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      flex-shrink: 0;
+    }
+
+    /* News Section */
+    .news-list {
+      list-style: none;
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+
+    .news-item {
+      display: grid;
+      grid-template-columns: 108px 1fr;
+      gap: 16px;
+      align-items: baseline;
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.2s ease;
+    }
+
+    .news-item:last-child {
+      border-bottom: none;
+    }
+
+    .news-item:hover {
+      background: var(--surface-hover);
+    }
+
+    .news-item.hidden-news {
+      display: none;
+    }
+
+    .news-date {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .news-item.recent .news-date {
+      color: var(--accent-bright);
+    }
+
+    .news-text {
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+    }
+
+    .news-text strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .inline-link {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      color: var(--accent-bright);
+      margin-left: 4px;
+      white-space: nowrap;
+    }
+
+    .inline-link:hover {
+      background: var(--accent);
+      color: #04130a;
+    }
+
+    .toggle-btn {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 7px 14px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .toggle-btn:hover {
+      color: var(--accent-bright);
+      border-color: var(--border-strong);
+    }
+
+    /* Publications Controls */
+    .pub-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 11px 16px 11px 42px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .search-box input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .pub-counter {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .filter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .chip:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #04130a;
+      font-weight: 600;
+    }
+
+    /* Year Group & Publication Cards */
+    .year-group {
+      margin-bottom: 30px;
+    }
+
+    .year-divider {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .year-label {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent-bright);
+    }
+
+    .year-line {
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .pub-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .pub-card {
+      padding: 20px 22px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      transition: border-color 0.22s ease, background 0.22s ease, transform 0.22s ease;
+    }
+
+    .pub-card:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-hover);
+      transform: translateY(-2px);
+    }
+
+    .pub-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 8px;
+    }
+
+    .badge {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+    }
+
+    .badge-venue {
+      background: var(--accent-soft);
+      color: var(--accent-bright);
+      border: 1px solid rgba(3, 199, 90, 0.24);
+    }
+
+    .badge-award {
+      background: var(--award-soft);
+      color: var(--award);
+      border: 1px solid rgba(244, 63, 94, 0.28);
+    }
+
+    .badge-first {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+    }
+
+    .badge-topic {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      font-weight: 500;
+    }
+
+    .pub-title {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 600;
+      line-height: 1.42;
+      color: var(--text-primary);
+      margin-bottom: 7px;
+    }
+
+    .pub-authors {
+      font-size: 0.87rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      margin-bottom: 12px;
+    }
+
+    .pub-authors .me {
+      color: var(--text-primary);
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-color: var(--accent);
+      text-underline-offset: 3px;
+    }
+
+    .pub-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pub-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-mono);
+      font-size: 0.77rem;
+      font-weight: 500;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(56, 189, 248, 0.34);
+      color: var(--accent-cyan);
+      background: var(--cyan-soft);
+      transition: all 0.2s ease;
+    }
+
+    .pub-link:hover {
+      background: var(--accent-cyan);
+      color: #06131f;
+      border-color: var(--accent-cyan);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--text-muted);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-lg);
+    }
+
+    /* Footer */
+    .site-footer {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--border);
+      padding: 28px 24px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    .site-footer strong {
+      color: var(--accent-bright);
+      font-weight: 600;
+    }
+
+    /* Back to Top */
+    #top-btn {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 90;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-solid);
+      color: var(--accent-bright);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: var(--shadow-card);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: all 0.25s ease;
+    }
+
+    #top-btn.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    #top-btn:hover {
+      background: var(--accent);
+      color: #04130a;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero-card {
+        grid-template-columns: 1fr;
+        padding: 28px;
+        gap: 28px;
+      }
+
+      .hero-visual {
+        order: -1;
+      }
+
+      .bento-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links,
+      .brand-tag {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      main {
+        padding: 28px 16px 64px;
+      }
+
+      .news-item {
+        grid-template-columns: 1fr;
+        gap: 4px;
+        padding: 14px 18px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+      #flow-canvas {
+        display: none;
+      }
+    }
+  </style>
 </head>
 <body>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  <canvas id="flow-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-glow" aria-hidden="true"></div>
 
-<nav id="sidebar" class="d-none d-lg-block">
-    <h2 class="sidebar-title">Taeoh Kim</h2>
-    <ul class="nav flex-column">
-        <li class="nav-item">
-            <a class="nav-link" href="#about">About</a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link" href="#news">News</a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link" href="#publications">Publications</a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link" href="publications.html">NC Vision</a>
-        </li>
-    </ul>
-</nav>
-
-<button class="btn btn-primary d-lg-none position-fixed top-0 start-0 m-3" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar" aria-controls="mobileSidebar">
-    <i class="bi bi-list"></i>
-</button>
-
-<div class="offcanvas offcanvas-start d-lg-none" tabindex="-1" id="mobileSidebar" aria-labelledby="mobileSidebarLabel">
-<div class="offcanvas-header">
-    <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
-</div>
-<div class="offcanvas-body">
-    <ul class="nav flex-column">
-        <li class="nav-item">
-            <a class="nav-link" href="#about" data-bs-dismiss="offcanvas">About</a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link" href="#news" data-bs-dismiss="offcanvas">News</a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link" href="#publications" data-bs-dismiss="offcanvas">Publications</a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link" href="publications.html">NC Vision</a>
-        </li>
-    </ul>
-</div>
-</div>
-
-<div id="main-content">
-    <h2 class="mobile-title d-lg-none">Taeoh Kim</h2>
-    <section id="about">
-      <h1>About</h1>
-      <img src="taeoh.jpeg" alt="Profile Picture" class="profile-img">
-      <p>I am a Researcher & Engineer in NAVER Cloud Corporation, and a Team Leader of Video Understanding Team.</p>
-      <p>Before joining NAVER, I obtained my Ph.D. in Electronic Engineering at Yonsei University.</p>
-      <p>I conduct research and development on technologies for <b>Video Understanding</b>, and provide technical support for related services.</p>
-      <p>Also, we are always looking for an Intern interested in Computer Vision / Machine Learning research. Please feel free to contact me.</p>
-      <p>If you are interested in our vision research at NAVER Cloud, please check out our <a href="publications.html">team's publication list</a>.</p>
-      <br>
-
-      <a href="mailto:taeoh.kim@navercorp.com" class="contact-btn contact-btn-mobile-30">
-      <i class="bi bi-envelope-fill"></i> E-mail
+  <header class="site-header">
+    <div class="nav-inner">
+      <a href="#about" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Taeoh Kim</span>
+        <span class="brand-tag">taeoh.kim</span>
       </a>
-      <a href="https://www.linkedin.com/in/taeoh-kim-547683146" target="_blank" class="contact-btn contact-btn-mobile-30">
-      <i class="bi bi-linkedin"></i> LinkedIn
-      </a>
-      <a href="https://scholar.google.com/citations?user=mMgadisAAAAJ&hl=ko" target="_blank" class="contact-btn contact-btn-mobile-30">
-      <i class="bi bi-google"></i> Google Scholar
-      </a>
-    </section>
 
-
-    <section id="news">
-      <h1>News</h1>
-      <ul class="list-group">
-        <div class="news-item d-flex flex-column flex-md-row justify-content-between align-items-start border-bottom pb-2 mb-3">
-          <div class="news-date" style="font-size: 0.9rem; color: rgb(87, 255, 213)">2026-09</div>
-          <div class="news-content ms-md-3">
-            One paper is accepted to NeurIPS 2026. <a href="https://www.navercorp.com/media/pressReleasesDetail?seq=10034998">[Press]</a>
-          </div>
-        </div>
-        <div class="news-item d-flex flex-column flex-md-row justify-content-between align-items-start border-bottom pb-2 mb-3">
-          <div class="news-date" style="font-size: 0.9rem; color: rgb(87, 255, 213)">2026-08</div>
-          <div class="news-content ms-md-3">
-            Our papers are featured in the media. <a href="https://n.news.naver.com/mnews/article/018/0006359661?sid=105">[Press]</a>
-          </div>
-        </div>
-         <div class="news-item d-flex flex-column flex-md-row justify-content-between align-items-start border-bottom pb-2 mb-3">
-          <div class="news-date" style="font-size: 0.9rem">2025-06</div>
-          <div class="news-content ms-md-3">
-            Two papers are accepted to ECCV 2026.
-          </div>
-        </div>
-        <div class="news-item d-flex flex-column flex-md-row justify-content-between align-items-start border-bottom pb-2 mb-3">
-          <div class="news-date" style="font-size: 0.9rem">2025-06</div>
-          <div class="news-content ms-md-3">
-            Three papers are accepted to ICCV 2025.
-          </div>
-        </div>
-        <div class="news-item d-flex flex-column flex-md-row justify-content-between align-items-start border-bottom pb-2 mb-3">
-            <div class="news-date" style="font-size: 0.9rem;">2025-02</div>
-            <div class="news-content ms-md-3">
-              One paper is accepted to CVPR 2025.
-            </div>
-        </div>
-        <div class="news-item d-flex flex-column flex-md-row justify-content-between align-items-start border-bottom pb-2 mb-3">
-            <div class="news-date" style="font-size: 0.9rem;">2024-11</div>
-            <div class="news-content ms-md-3">
-               I gave a presentation in <a href="https://dan.naver.com/24">DAN 24</a>, NAVER Conference. <a href="https://dan.naver.com/24/sessions/595">[Session]</a> <a href="https://n.news.naver.com/article/018/0005887230?sid=105">[Press]</a>
-            </div>
-        </div>
-        <div class="news-item d-flex flex-column flex-md-row justify-content-between align-items-start border-bottom pb-2 mb-3">
-            <div class="news-date" style="font-size: 0.9rem;">2024-09</div>
-            <div class="news-content ms-md-3">
-              One paper is accepted to NeurIPS 2024.
-            </div>
-        </div>
-        <div class="news-item d-flex flex-column flex-md-row justify-content-between align-items-start border-bottom pb-2 mb-3">
-            <div class="news-date" style="font-size: 0.9rem;">2024-07</div>
-            <div class="news-content ms-md-3">
-              One paper is accepted to ECCV 2024 as an Oral Presentation.
-            </div>
-        </div>
-        <div class="news-item d-flex flex-column flex-md-row justify-content-between align-items-start border-bottom pb-2 mb-3">
-            <div class="news-date" style="font-size: 0.9rem;">2024-01</div>
-            <div class="news-content ms-md-3">
-               I won the N Innovation Award 2023. <a href="https://d2.naver.com/news/9489625">[About]</a>
-            </div>
-        </div>
+      <ul class="nav-links" id="desktop-nav">
+        <li><a href="#about" class="active">About</a></li>
+        <li><a href="#career">Focus</a></li>
+        <li><a href="#news">News</a></li>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="publications.html">NC Vision ↗</a></li>
       </ul>
-    </section>
 
-    <section id="publications">
-      <h1>Publications</h1>
-
-      <!-- Publication Item -->
-      <div class="publication-item">
-        <div class="publication-details">
-          <h5>Less Supervision, Better Generalization: Weakly Supervised Fake Region Localization in Diffusion-Edited Images</h5>
-          <p class="authors">Junhee Lee, Donghyeon Jeon, <span class="highlight">Taeoh Kim</span>, Beomyoung Kim, MyeongAh Cho</p>
-          <p class="conference-name">NeurIPS 2026</p>
-          <div class="d-flex gap-2">
-            <a href="https://arxiv.org/abs/2609.36882" target="_blank" class="btn btn-pill btn-outline-primary">Paper</a>
-            <a href="https://visualsciencelab-khu.github.io/LSBG_project/" target="_blank" class="btn btn-pill btn-outline-primary">Project</a>
-            <a href="https://github.com/VisualScienceLab-KHU/LSBG" target="_blank" class="btn btn-pill btn-outline-primary">Code</a>
-          </div>
-        </div>
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" aria-label="Toggle color theme" title="Toggle Dark / Light Mode">
+          <svg id="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg id="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="icon-btn menu-toggle" id="menu-toggle" aria-label="Open menu">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
       </div>
-
-      <div class="publication-item">
-        <div class="publication-details">
-          <h5>Why Can't I Open My Drawer? Mitigating Object-Driven Shortcuts in Zero-Shot Compositional Action Recognition</h5>
-          <p class="authors">Geo Ahn, Inwoong Lee, <span class="highlight">Taeoh Kim</span>, Minho Shim, Dongyoon Wee, Jinwoo Choi</p>
-          <p class="conference-name">ECCV 2026</p>
-          <div class="d-flex gap-2">
-            <a href="https://arxiv.org/abs/2601.16211" target="_blank" class="btn btn-pill btn-outline-primary">Paper</a>
-            <a href="https://ahngeo.github.io/assets/html/RCORE.html" target="_blank" class="btn btn-pill btn-outline-primary">Project</a>
-            <a href="https://github.com/KHU-VLL/RCORE" target="_blank" class="btn btn-pill btn-outline-primary">Code</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="publication-item">
-        <div class="publication-details">
-          <h5>	Video-Oasis: Rethinking Evaluation of Video Understanding</h5>
-          <p class="authors">Geuntaek Lim, Minho Shim, Sungjune Park, Jaeyun Lee, Inwoong Lee, <span class="highlight">Taeoh Kim</span>, Dongyoon Wee, Yukyung Choi</p>
-          <p class="conference-name">ECCV 2026</p>
-          <div class="d-flex gap-2">
-            <a href="https://arxiv.org/abs/2603.29616" target="_blank" class="btn btn-pill btn-outline-primary">Paper</a>
-            <a href="https://limgeuntaekk.github.io/Video-Oasis/" target="_blank" class="btn btn-pill btn-outline-primary">Project</a>
-            <a href="https://github.com/sejong-rcv/Video-Oasis" target="_blank" class="btn btn-pill btn-outline-primary">Code</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="publication-item">
-        <div class="publication-details">
-          <h5>Multi-Granular Spatio-Temporal Token Merging for Training-Free Acceleration of Video LLMs</h5>
-          <p class="authors">Jeongseok Hyun, Sukjun Hwang, Su Ho Han, <span class="highlight">Taeoh Kim</span>, Inwoong Lee, Dongyoon Wee, Joon-Young Lee, Seon Joo Kim, Minho Shim</p>
-          <p class="conference-name">ICCV 2025</p>
-          <div class="d-flex gap-2">
-            <a href="https://arxiv.org/abs/2507.07990" target="_blank" class="btn btn-pill btn-outline-primary">Paper</a>
-            <a href="https://www.jshyun.me/projects/sttm" target="_blank" class="btn btn-pill btn-outline-primary">Project</a>
-            <a href="https://github.com/HYUNJS/STTM" target="_blank" class="btn btn-pill btn-outline-primary">Code</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Publication Item -->
-      <div class="publication-item">
-        <div class="publication-details">
-          <h5>Prototypes are Balanced Units for Efficient and Effective Partially Relevant Video Retrieval</h5>
-          <p class="authors">Wonjun Moon, Cheol-Ho Cho, Woojin Jun, <span class="highlight">Taeoh Kim</span>, Inwoong Lee, Dongyoon Wee, Minho Shim, Jae-Pil Heo</p>
-          <p class="conference-name">ICCV 2025</p>
-          <div class="d-flex gap-2">
-            <a href="https://arxiv.org/abs/2504.13035" target="_blank" class="btn btn-pill btn-outline-primary">Paper</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Publication Item -->
-      <div class="publication-item">
-        <div class="publication-details">
-          <h5>CoMoGaussian: Continuous Motion-Aware Gaussian Splatting from Motion-Blurred Images</h5>
-          <p class="authors">Jungho Lee, DongHyeong Kim, Dogyoon Lee, Suhwan Cho, Minhyeok Lee, Wonjoon Lee, <span class="highlight">Taeoh Kim</span>, Dongyoon Wee, Sangyoun Lee</p>
-          <p class="conference-name">ICCV 2025</p>
-          <div class="d-flex gap-2">
-            <a href="https://arxiv.org/abs/2503.05332" target="_blank" class="btn btn-pill btn-outline-primary">Paper</a>
-            <a href="https://jho-yonsei.github.io/CoMoGaussian/" target="_blank" class="btn btn-pill btn-outline-primary">Project</a>
-            <a href="https://github.com/Jho-Yonsei/CoMoGaussian" target="_blank" class="btn btn-pill btn-outline-primary">Code</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Publication Item -->
-      <div class="publication-item">
-        <div class="publication-details">
-          <h5>CoCoGaussian: Leveraging Circle of Confusion for Gaussian Splatting from Defocused Images</h5>
-          <p class="authors">Jungho Lee, Suhwan Cho, <span class="highlight">Taeoh Kim</span>, Ho-Deok Jang, Minhyeok Lee, Geonho Cha, Dongyoon Wee, Dogyoon Lee, Sangyoun Lee</p>
-          <p class="conference-name">CVPR 2025</p>
-          <div class="d-flex gap-2">
-            <a href="https://arxiv.org/abs/2412.16028" target="_blank" class="btn btn-pill btn-outline-primary">Paper</a>
-            <a href="https://jho-yonsei.github.io/CoCoGaussian/" target="_blank" class="btn btn-pill btn-outline-primary">Project</a>
-            <a href="https://github.com/Jho-Yonsei/CoCoGaussian" target="_blank" class="btn btn-pill btn-outline-primary">Code</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Publication Item -->
-      <div class="publication-item">
-        <div class="publication-details">
-          <h5>Towards Multi-Domain Learning for Generalizable Video Anomaly Detection</h5>
-          <p class="authors">MyeongAh Cho, <span class="highlight">Taeoh Kim</span>, Minho Shim, Dongyoon Wee, Sangyoun Lee</p>
-          <p class="conference-name">NeurIPS 2024</p>
-          <div class="d-flex gap-2">
-            <a href="https://openreview.net/pdf?id=ywEQkCmImh" target="_blank" class="btn btn-pill btn-outline-primary">Paper</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Publication Item -->
-      <div class="publication-item">
-        <div class="publication-details">
-          <h5>Classification Matters: Improving Video Action Detection with Class-Specific Attention</h5>
-          <p class="authors">Jinsung Lee, <span class="highlight">Taeoh Kim</span>, Inwoong Lee, Minho Shim, Dongyoon Wee, Minsu Cho, Suha Kwak</p>
-          <p class="conference-name">ECCV 2024 (Oral)</p>
-          <div class="d-flex gap-2">
-            <a href="https://arxiv.org/abs/2407.19698" target="_blank" class="btn btn-pill btn-outline-primary">Paper</a>
-            <a href="https://jinsingsangsung.github.io/ClassificationMatters/" target="_blank" class="btn btn-pill btn-outline-primary">Project</a>
-            <a href="https://github.com/naver-ai/class-query-vad" target="_blank" class="btn btn-pill btn-outline-primary">Code</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Publication Item -->
-      <div class="publication-item">
-        <div class="publication-details">
-          <h5>A Nonlinear, Regularized, and Data-independent Modulation for Continuously Interactive Image Processing Network</h5>
-          <p class="authors">Hyeongmin Lee, <span class="highlight">Taeoh Kim</span>, Hanbin Son, Sangwook Baek, Minsu Cheon, Sangyoun Lee</p>
-          <p class="conference-name">Internation Journal of Computer Vision 2023 (IJCV, IF 11.6)</p>
-          <div class="d-flex gap-2">
-            <a href="https://link.springer.com/article/10.1007/s11263-023-01874-y" target="_blank" class="btn btn-pill btn-outline-primary">Paper</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Publication Item -->
-      <div class="publication-item">
-        <div class="publication-details">
-          <h5>Decomposed Cross-modal Distillation for RGB-based Temporal Action Detection</h5>
-          <p class="authors">Pilhyeon Lee, <span class="highlight">Taeoh Kim</span>, Minho Shim, Dongyoon Wee, Hyeran Byun</p>
-          <p class="conference-name">CVPR 2023</p>
-          <div class="d-flex gap-2">
-            <a href="https://arxiv.org/abs/2303.17285" target="_blank" class="btn btn-pill btn-outline-primary">Paper</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Publication Item -->
-      <div class="publication-item">
-        <div class="publication-details">
-          <h5>Exploring Temporally Dynamic Data Augmentation for Video Recognition</h5>
-          <p class="authors"><span class="highlight">Taeoh Kim</span>, Jinhyung Kim, Minho Shim, Sangdoo Yun, Myunggu Kang, Dongyoon Wee, Sangyoun Lee</p>
-          <p class="conference-name">ICLR 2023 (Spotlight)</p>
-          <div class="d-flex gap-2">
-            <a href="https://openreview.net/pdf?id=fxjzKOdw9wb" target="_blank" class="btn btn-pill btn-outline-primary">Paper</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Publication Item -->
-      <div class="publication-item">
-        <div class="publication-details">
-          <h5>Frequency Selective Augmentation for Video Representation Learning</h5>
-          <p class="authors">Jinhyung Kim, <span class="highlight">Taeoh Kim</span>, Minho Shim, Dongyoon Han, Dongyoon Wee, Junmo Kim</p>
-          <p class="conference-name">AAAI 2023 (Oral)</p>
-          <div class="d-flex gap-2">
-            <a href="https://arxiv.org/abs/2204.03865" target="_blank" class="btn btn-pill btn-outline-primary">Paper</a>
-          </div>
-        </div>
-      </div>
-
-       <!-- Publication Item -->
-       <div class="publication-item">
-        <div class="publication-details">
-          <h5>Unsupervised Video Anomaly Detection via Normalizing Flows with Implicit Latent Features</h5>
-          <p class="authors">MyeongAh Cho, <span class="highlight">Taeoh Kim</span>, Woo Jin Kim, Suhwan Cho, Sangyoun Lee</p>
-          <p class="conference-name">Pattern Recognition 2022 (PR, IF 7.5)</p>
-          <div class="d-flex gap-2">
-            <a href="https://arxiv.org/abs/2010.07524" target="_blank" class="btn btn-pill btn-outline-primary">Paper</a>
-          </div>
-        </div>
-      </div>
-
-       <!-- Publication Item -->
-       <div class="publication-item">
-        <div class="publication-details">
-          <h5>Geometry-Aware Deep Video Deblurring via Recurrent Feature Refinement</h5>
-          <p class="authors"><span class="highlight">Taeoh Kim</span>, Sangyoun Lee</p>
-          <p class="conference-name">IEEE Transactions on Image Processing 2022 (IEEE TIP, IF 10.8)</p>
-          <div class="d-flex gap-2">
-            <a href="https://ieeexplore.ieee.org/document/9674805/" target="_blank" class="btn btn-pill btn-outline-primary">Paper</a>
-          </div>
-        </div>
-      </div>
-
-       <!-- Publication Item -->
-       <div class="publication-item">
-        <div class="publication-details">
-          <h5>Enhanced Standard Compatible Image Compression Framework based on Auxiliary Codec Networks</h5>
-          <p class="authors">Hanbin Son, <span class="highlight">Taeoh Kim</span>, Hyeongmin Lee, Sangyoun Lee</p>
-          <p class="conference-name">IEEE Transactions on Image Processing 2021 (IEEE TIP, IF 10.8)</p>
-          <div class="d-flex gap-2">
-            <a href="https://arxiv.org/abs/2009.14754" target="_blank" class="btn btn-pill btn-outline-primary">Paper</a>
-          </div>
-        </div>
-      </div>
-
-       <!-- Publication Item -->
-       <div class="publication-item">
-        <div class="publication-details">
-          <h5>Block-Attentive Subpixel Prediction Networks for Computationally Efficient Image Restoration</h5>
-          <p class="authors"><span class="highlight">Taeoh Kim</span>, Chajin Shin, Sangjin Lee, Sangyoun Lee</p>
-          <p class="conference-name">IEEE Access 2021 (IF 3.4)</p>
-          <div class="d-flex gap-2">
-            <a href="https://ieeexplore.ieee.org/document/9464349" target="_blank" class="btn btn-pill btn-outline-primary">Paper</a>
-          </div>
-        </div>
-      </div>
-
-       <!-- Publication Item -->
-       <div class="publication-item">
-        <div class="publication-details">
-          <h5>Test-Time Adaptation for Out-of-distributed Image Inpainting</h5>
-          <p class="authors">Chajin Shin, <span class="highlight">Taeoh Kim</span>, Sangjin Lee, Sangyoun Lee</p>
-          <p class="conference-name">ICIP 2021</p>
-          <div class="d-flex gap-2">
-            <a href="https://ieeexplore.ieee.org/document/9506461" target="_blank" class="btn btn-pill btn-outline-primary">Paper</a>
-            <a href="https://github.com/ChajinShin/AdaFill-Image_Inpainting" target="_blank" class="btn btn-pill btn-outline-primary">Code</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Publication Item -->
-      <div class="publication-item">
-        <div class="publication-details">
-          <h5>Learning Temporally Invariant and Localizable Features via Data Augmentation for Video Recognition</h5>
-          <p class="authors"><span class="highlight">Taeoh Kim*</span>, Hyeongmin Lee*, MyeongAh Cho*, Ho Seong Lee, Dong Heon Cho, Sangyoun Lee</p>
-          <p class="conference-name">ECCV Workshop 2020</p>
-          <div class="d-flex gap-2">
-            <a href="https://arxiv.org/abs/2008.05721" target="_blank" class="btn btn-pill btn-outline-primary">Paper</a>
-          </div>
-        </div>
-      </div>
-
-
-      <!-- Publication Item -->
-      <div class="publication-item">
-        <div class="publication-details">
-          <h5>Relational Deep Feature Learning for Heterogeneous Face Recognition</h5>
-          <p class="authors">MyeongAh Cho, <span class="highlight">Taeoh Kim</span>, Ig-Jae Kim, Kyungjae Lee, Sangyoun Lee</p>
-          <p class="conference-name">IEEE Transactions on Information Forensics and Security 2020 (IEEE TIFS, IF 6.3)</p>
-          <div class="d-flex gap-2">
-            <a href="https://arxiv.org/abs/2003.00697" target="_blank" class="btn btn-pill btn-outline-primary">Paper</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Publication Item -->
-      <div class="publication-item">
-        <div class="publication-details">
-          <h5>Extrapolative-Interpolative Cycle-Consistency Learning For Video Frame Extrapolation</h5>
-          <p class="authors">Sangjin Lee, Hyeongmin Lee, <span class="highlight">Taeoh Kim</span>, Sangyoun Lee</p>
-          <p class="conference-name">ICIP 2020</p>
-          <div class="d-flex gap-2">
-            <a href="https://arxiv.org/abs/2005.13194" target="_blank" class="btn btn-pill btn-outline-primary">Paper</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Publication Item -->
-      <div class="publication-item">
-        <div class="publication-details">
-          <h5>AdaCoF: Adaptive Collaboration of Flows for Video Frame Interpolation</h5>
-          <p class="authors">Hyeongmin Lee, <span class="highlight">Taeoh Kim</span>, Tae-Young Chung, Daehyun Pak, Yuseok Ban, Sangyoun Lee</p>
-          <p class="conference-name">CVPR 2020</p>
-          <div class="d-flex gap-2">
-            <a href="https://arxiv.org/abs/1907.10244" target="_blank" class="btn btn-pill btn-outline-primary">Paper</a>
-            <a href="https://github.com/HyeongminLEE/AdaCoF-pytorch" target="_blank" class="btn btn-pill btn-outline-primary">Code</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Publication Item -->
-      <div class="publication-item">
-        <div class="publication-details">
-          <h5>Sampling Operator to Learn the Scalable Correlation Filter for Visual Tracking</h5>
-          <p class="authors">Minkyu Lee, <span class="highlight">Taeoh Kim</span>, Yuseok Ban, Eungyeol Song, Sangyoun Lee</p>
-          <p class="conference-name">IEEE Access 2019 (IF 3.4)</p>
-          <div class="d-flex gap-2">
-            <a href="https://ieeexplore.ieee.org/document/8803503" target="_blank" class="btn btn-pill btn-outline-primary">Paper</a>
-          </div>
-        </div>
-      </div>
-
-
-       <!-- Publication Item -->
-       <div class="publication-item">
-        <div class="publication-details">
-          <h5>SF-CNN: A Fast Compression Artifacts Removal via Spatial-To-Frequency Convolutional Neural Networks</h5>
-          <p class="authors"><span class="highlight">Taeoh Kim</span>, Hyeongmin Lee, Hanbin Son, Sangyoun Lee</p>
-          <p class="conference-name">ICIP 2019</p>
-          <div class="d-flex gap-2">
-            <a href="https://ieeexplore.ieee.org/document/8803503" target="_blank" class="btn btn-pill btn-outline-primary">Paper</a>
-          </div>
-        </div>
-      </div>
-
-       <!-- Publication Item -->
-       <div class="publication-item">
-        <div class="publication-details">
-          <h5>NIR-to-VIS Face Recognition via Embedding Relations and Coordinates of the Pairwise Features</h5>
-          <p class="authors">MyeongAh Cho, Tae-Young Chung, <span class="highlight">Taeoh Kim</span>, Sangyoun Lee</p>
-          <p class="conference-name">ICB 2019</p>
-          <div class="d-flex gap-2">
-            <a href="https://ieeexplore.ieee.org/document/8987306" target="_blank" class="btn btn-pill btn-outline-primary">Paper</a>
-          </div>
-        </div>
-      </div>
-
-
-      <!-- Publication Item -->
-      <div class="publication-item">
-        <div class="publication-details">
-          <h5>Collabonet: Collaboration of Generative Models by Unsupervised Classification</h5>
-          <p class="authors">Hyeongmin Lee, <span class="highlight">Taeoh Kim</span>, Eungyeol Song, Sangyoun Lee</p>
-          <p class="conference-name">ICIP 2018</p>
-          <div class="d-flex gap-2">
-            <a href="https://ieeexplore.ieee.org/document/8451825" target="_blank" class="btn btn-pill btn-outline-primary">Paper</a>
-          </div>
-        </div>
-      </div>
-
-    </section>
-  </div>
-
-<button id="topButton" class="btn btn-primary">
-    <i class="bi bi-arrow-up"></i>
-  </button>
-
-  <footer id="footer" class="footer mt-3 py-3 text-center">
-    <div class="container">
-      <hr style="border: none; height: 2px; background: linear-gradient(90deg, #00FF00, transparent); margin-bottom: 10px;">
-      <p class="mb-0">
-        &copy;
-        <span style="color: #00FF00;">Made by Taeoh Kim</span>
-        | Last Update: <span style="color: #00FF00;">2026-07-07</span>
-      </p>
     </div>
+  </header>
+
+  <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile Navigation">
+    <a href="#about">About</a>
+    <a href="#career">Focus &amp; Career</a>
+    <a href="#news">News</a>
+    <a href="#publications">Publications</a>
+    <a href="publications.html">NC Vision Team ↗</a>
+  </nav>
+
+  <main>
+    <!-- Hero / About -->
+    <section id="about" class="reveal visible">
+      <div class="hero-card" id="hero-card">
+        <div>
+          <div class="eyebrow">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            Media Understanding · NAVER Cloud
+          </div>
+          <h1 class="hero-title">
+            <span class="gradient-name">Taeoh Kim</span>
+          </h1>
+          <p class="hero-role">
+            Applied AI Scientist, <span>Technical Lead of Vision Team</span>
+          </p>
+          <p class="hero-bio">
+            I lead research and engineering on <strong>Media Understanding</strong> at <strong>NAVER Cloud Corporation</strong>, bridging foundational computer vision research with large-scale real-world services. Before joining NAVER, I received my Ph.D. in Electronic Engineering from <strong>Yonsei University</strong>.
+          </p>
+          <p class="hero-bio">
+            Explore our broader vision research group at <a href="publications.html">NAVER Cloud Vision Publications →</a>
+          </p>
+
+          <div class="intern-callout">
+            <svg class="intern-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+            <div>
+              <strong>Hiring Research Interns:</strong> We are always looking for interns passionate about Computer Vision and Machine Learning research. Feel free to reach out via email.
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <a href="mailto:taeoh.kim@navercorp.com" class="btn btn-primary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              Email
+            </a>
+            <a href="https://scholar.google.com/citations?user=mMgadisAAAAJ&hl=ko" target="_blank" rel="noopener" class="btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+              Google Scholar
+            </a>
+            <a href="https://www.linkedin.com/in/taeoh-kim-547683146" target="_blank" rel="noopener" class="btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+              LinkedIn
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="profile-frame">
+            <img src="taeoh.jpeg" alt="Portrait of Taeoh Kim">
+          </div>
+          <div class="frame-telemetry">
+            <span>● REC · CV/ML</span>
+            <span id="timecode">2018 → 2026</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Career & Research Focus -->
+    <section id="career" class="reveal">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">01 / Trajectory</div>
+          <h2 class="section-title">Career &amp; Research Focus</h2>
+        </div>
+      </div>
+
+      <div class="bento-grid">
+        <div class="panel">
+          <h3>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent-bright)" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            Experience &amp; Highlights
+          </h3>
+          <div class="career-list">
+            <div class="career-item">
+              <div class="career-role">Applied AI Scientist, Technical Lead of Vision Team</div>
+              <div class="career-org">NAVER Cloud Corporation</div>
+              <div class="career-meta">Media Understanding, LLMs, Search &amp; Service R&amp;D</div>
+            </div>
+            <div class="career-item">
+              <div class="career-role">Speaker — DAN 24 (NAVER Conference)</div>
+              <div class="career-org">Technical Session on Video Understanding</div>
+              <div class="career-meta">Nov 2024 · <a href="https://dan.naver.com/24/sessions/595" target="_blank" rel="noopener">Session</a> · <a href="https://n.news.naver.com/article/018/0005887230?sid=105" target="_blank" rel="noopener">Press</a></div>
+            </div>
+            <div class="career-item">
+              <div class="career-role">N Innovation Award 2023</div>
+              <div class="career-org">NAVER Corporation</div>
+              <div class="career-meta">Jan 2024 · <a href="https://d2.naver.com/news/9489625" target="_blank" rel="noopener">About Award</a></div>
+            </div>
+            <div class="career-item">
+              <div class="career-role">Ph.D. in Electronic Engineering</div>
+              <div class="career-org">Yonsei University</div>
+              <div class="career-meta">Video Deblurring, Frame Interpolation, Image Restoration &amp; Vision</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent-cyan)" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            Research Pillars <span style="font-size:0.75rem;color:var(--text-muted);font-weight:400;margin-left:auto;">Click to filter</span>
+          </h3>
+          <div class="topic-grid" id="topic-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- News -->
+    <section id="news" class="reveal">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">02 / Updates</div>
+          <h2 class="section-title">Latest News</h2>
+        </div>
+        <button class="toggle-btn" id="toggle-news-btn">Show all (9)</button>
+      </div>
+      <ul class="news-list" id="news-list"></ul>
+    </section>
+
+    <!-- Publications -->
+    <section id="publications" class="reveal">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">03 / Research Output</div>
+          <h2 class="section-title">Publications</h2>
+        </div>
+        <span class="pub-counter" id="pub-counter">Showing 26 of 26 papers</span>
+      </div>
+
+      <div class="pub-controls">
+        <div class="search-row">
+          <div class="search-box">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" id="pub-search" placeholder="Search title, author, venue, or year (e.g., Video, ECCV, Gaussian)...">
+          </div>
+        </div>
+        <div class="filter-chips" id="filter-chips"></div>
+      </div>
+
+      <div id="pub-container"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <strong>Taeoh Kim</strong> · Last Updated 2026-12-30</p>
   </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <button id="top-btn" aria-label="Back to top">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+  </button>
+
   <script>
-    document.querySelectorAll('.offcanvas .nav-link').forEach(link => {
-      link.addEventListener('click', (e) => {
-        const href = link.getAttribute('href');
+    // =========================================================================
+    // 1. Structured Data (Refactored from hardcoded HTML for easy maintenance)
+    // =========================================================================
+    const NEWS_DATA = [
+      {
+        date: '2026-09',
+        recent: true,
+        text: 'One paper is accepted to <strong>NeurIPS 2026</strong>.',
+        links: [{ label: 'Press', url: 'https://www.navercorp.com/media/pressReleasesDetail?seq=10034998' }]
+      },
+      {
+        date: '2026-08',
+        recent: true,
+        text: 'Our papers are featured in the media.',
+        links: [{ label: 'Press', url: 'https://n.news.naver.com/mnews/article/018/0006359661?sid=105' }]
+      },
+      {
+        date: '2026-06',
+        recent: true,
+        text: 'Two papers are accepted to <strong>ECCV 2026</strong>.',
+        links: []
+      },
+      {
+        date: '2025-06',
+        recent: false,
+        text: 'Three papers are accepted to <strong>ICCV 2025</strong>.',
+        links: []
+      },
+      {
+        date: '2025-02',
+        recent: false,
+        text: 'One paper is accepted to <strong>CVPR 2025</strong>.',
+        links: []
+      },
+      {
+        date: '2024-11',
+        recent: false,
+        text: 'I gave a presentation at <strong>DAN 24</strong>, NAVER Conference.',
+        links: [
+          { label: 'DAN 24', url: 'https://dan.naver.com/24' },
+          { label: 'Session', url: 'https://dan.naver.com/24/sessions/595' },
+          { label: 'Press', url: 'https://n.news.naver.com/article/018/0005887230?sid=105' }
+        ]
+      },
+      {
+        date: '2024-09',
+        recent: false,
+        text: 'One paper is accepted to <strong>NeurIPS 2024</strong>.',
+        links: []
+      },
+      {
+        date: '2024-07',
+        recent: false,
+        text: 'One paper is accepted to <strong>ECCV 2024</strong> as an <strong>Oral Presentation</strong>.',
+        links: []
+      },
+      {
+        date: '2024-01',
+        recent: false,
+        text: 'I won the <strong>N Innovation Award 2023</strong>.',
+        links: [{ label: 'About', url: 'https://d2.naver.com/news/9489625' }]
+      }
+    ];
 
-        if (href && href.startsWith('#')) {
-          e.preventDefault();
+    const PUBLICATIONS = [
+      {
+        year: 2026,
+        title: 'Less Supervision, Better Generalization: Weakly Supervised Fake Region Localization in Diffusion-Edited Images',
+        authors: 'Junhee Lee, Donghyeon Jeon, Taeoh Kim, Beomyoung Kim, MyeongAh Cho',
+        venue: 'NeurIPS 2026',
+        topic: 'Anomaly & Safety',
+        type: 'conference',
+        links: {
+          Paper: 'https://arxiv.org/abs/2609.36882',
+          Project: 'https://visualsciencelab-khu.github.io/LSBG_project/',
+          Code: 'https://github.com/VisualScienceLab-KHU/LSBG'
+        }
+      },
+      {
+        year: 2026,
+        title: "Why Can't I Open My Drawer? Mitigating Object-Driven Shortcuts in Zero-Shot Compositional Action Recognition",
+        authors: 'Geo Ahn, Inwoong Lee, Taeoh Kim, Minho Shim, Dongyoon Wee, Jinwoo Choi',
+        venue: 'ECCV 2026',
+        topic: 'Video Understanding',
+        type: 'conference',
+        links: {
+          Paper: 'https://arxiv.org/abs/2601.16211',
+          Project: 'https://ahngeo.github.io/assets/html/RCORE.html',
+          Code: 'https://github.com/KHU-VLL/RCORE'
+        }
+      },
+      {
+        year: 2026,
+        title: 'Video-Oasis: Rethinking Evaluation of Video Understanding',
+        authors: 'Geuntaek Lim, Minho Shim, Sungjune Park, Jaeyun Lee, Inwoong Lee, Taeoh Kim, Dongyoon Wee, Yukyung Choi',
+        venue: 'ECCV 2026',
+        topic: 'Video Understanding',
+        type: 'conference',
+        links: {
+          Paper: 'https://arxiv.org/abs/2603.29616',
+          Project: 'https://limgeuntaekk.github.io/Video-Oasis/',
+          Code: 'https://github.com/sejong-rcv/Video-Oasis'
+        }
+      },
+      {
+        year: 2025,
+        title: 'Multi-Granular Spatio-Temporal Token Merging for Training-Free Acceleration of Video LLMs',
+        authors: 'Jeongseok Hyun, Sukjun Hwang, Su Ho Han, Taeoh Kim, Inwoong Lee, Dongyoon Wee, Joon-Young Lee, Seon Joo Kim, Minho Shim',
+        venue: 'ICCV 2025',
+        topic: 'Video Understanding',
+        type: 'conference',
+        links: {
+          Paper: 'https://arxiv.org/abs/2507.07990',
+          Project: 'https://www.jshyun.me/projects/sttm',
+          Code: 'https://github.com/HYUNJS/STTM'
+        }
+      },
+      {
+        year: 2025,
+        title: 'Prototypes are Balanced Units for Efficient and Effective Partially Relevant Video Retrieval',
+        authors: 'Wonjun Moon, Cheol-Ho Cho, Woojin Jun, Taeoh Kim, Inwoong Lee, Dongyoon Wee, Minho Shim, Jae-Pil Heo',
+        venue: 'ICCV 2025',
+        topic: 'Video Understanding',
+        type: 'conference',
+        links: { Paper: 'https://arxiv.org/abs/2504.13035' }
+      },
+      {
+        year: 2025,
+        title: 'CoMoGaussian: Continuous Motion-Aware Gaussian Splatting from Motion-Blurred Images',
+        authors: 'Jungho Lee, DongHyeong Kim, Dogyoon Lee, Suhwan Cho, Minhyeok Lee, Wonjoon Lee, Taeoh Kim, Dongyoon Wee, Sangyoun Lee',
+        venue: 'ICCV 2025',
+        topic: '3D / Gaussian',
+        type: 'conference',
+        links: {
+          Paper: 'https://arxiv.org/abs/2503.05332',
+          Project: 'https://jho-yonsei.github.io/CoMoGaussian/',
+          Code: 'https://github.com/Jho-Yonsei/CoMoGaussian'
+        }
+      },
+      {
+        year: 2025,
+        title: 'CoCoGaussian: Leveraging Circle of Confusion for Gaussian Splatting from Defocused Images',
+        authors: 'Jungho Lee, Suhwan Cho, Taeoh Kim, Ho-Deok Jang, Minhyeok Lee, Geonho Cha, Dongyoon Wee, Dogyoon Lee, Sangyoun Lee',
+        venue: 'CVPR 2025',
+        topic: '3D / Gaussian',
+        type: 'conference',
+        links: {
+          Paper: 'https://arxiv.org/abs/2412.16028',
+          Project: 'https://jho-yonsei.github.io/CoCoGaussian/',
+          Code: 'https://github.com/Jho-Yonsei/CoCoGaussian'
+        }
+      },
+      {
+        year: 2024,
+        title: 'Towards Multi-Domain Learning for Generalizable Video Anomaly Detection',
+        authors: 'MyeongAh Cho, Taeoh Kim, Minho Shim, Dongyoon Wee, Sangyoun Lee',
+        venue: 'NeurIPS 2024',
+        topic: 'Anomaly & Safety',
+        type: 'conference',
+        links: { Paper: 'https://openreview.net/pdf?id=ywEQkCmImh' }
+      },
+      {
+        year: 2024,
+        title: 'Classification Matters: Improving Video Action Detection with Class-Specific Attention',
+        authors: 'Jinsung Lee, Taeoh Kim, Inwoong Lee, Minho Shim, Dongyoon Wee, Minsu Cho, Suha Kwak',
+        venue: 'ECCV 2024',
+        award: 'Oral',
+        topic: 'Video Understanding',
+        type: 'conference',
+        links: {
+          Paper: 'https://arxiv.org/abs/2407.19698',
+          Project: 'https://jinsingsangsung.github.io/ClassificationMatters/',
+          Code: 'https://github.com/naver-ai/class-query-vad'
+        }
+      },
+      {
+        year: 2023,
+        title: 'A Nonlinear, Regularized, and Data-independent Modulation for Continuously Interactive Image Processing Network',
+        authors: 'Hyeongmin Lee, Taeoh Kim, Hanbin Son, Sangwook Baek, Minsu Cheon, Sangyoun Lee',
+        venue: 'IJCV 2023 (IF 11.6)',
+        topic: 'Restoration & Vision',
+        type: 'journal',
+        links: { Paper: 'https://link.springer.com/article/10.1007/s11263-023-01874-y' }
+      },
+      {
+        year: 2023,
+        title: 'Decomposed Cross-modal Distillation for RGB-based Temporal Action Detection',
+        authors: 'Pilhyeon Lee, Taeoh Kim, Minho Shim, Dongyoon Wee, Hyeran Byun',
+        venue: 'CVPR 2023',
+        topic: 'Video Understanding',
+        type: 'conference',
+        links: { Paper: 'https://arxiv.org/abs/2303.17285' }
+      },
+      {
+        year: 2023,
+        title: 'Exploring Temporally Dynamic Data Augmentation for Video Recognition',
+        authors: 'Taeoh Kim, Jinhyung Kim, Minho Shim, Sangdoo Yun, Myunggu Kang, Dongyoon Wee, Sangyoun Lee',
+        venue: 'ICLR 2023',
+        award: 'Spotlight',
+        firstAuthor: true,
+        topic: 'Video Understanding',
+        type: 'conference',
+        links: { Paper: 'https://openreview.net/pdf?id=fxjzKOdw9wb' }
+      },
+      {
+        year: 2023,
+        title: 'Frequency Selective Augmentation for Video Representation Learning',
+        authors: 'Jinhyung Kim, Taeoh Kim, Minho Shim, Dongyoon Han, Dongyoon Wee, Junmo Kim',
+        venue: 'AAAI 2023',
+        award: 'Oral',
+        topic: 'Video Understanding',
+        type: 'conference',
+        links: { Paper: 'https://arxiv.org/abs/2204.03865' }
+      },
+      {
+        year: 2022,
+        title: 'Unsupervised Video Anomaly Detection via Normalizing Flows with Implicit Latent Features',
+        authors: 'MyeongAh Cho, Taeoh Kim, Woo Jin Kim, Suhwan Cho, Sangyoun Lee',
+        venue: 'Pattern Recognition 2022 (IF 7.5)',
+        topic: 'Anomaly & Safety',
+        type: 'journal',
+        links: { Paper: 'https://arxiv.org/abs/2010.07524' }
+      },
+      {
+        year: 2022,
+        title: 'Geometry-Aware Deep Video Deblurring via Recurrent Feature Refinement',
+        authors: 'Taeoh Kim, Sangyoun Lee',
+        venue: 'IEEE TIP 2022 (IF 10.8)',
+        firstAuthor: true,
+        topic: 'Restoration & Vision',
+        type: 'journal',
+        links: { Paper: 'https://ieeexplore.ieee.org/document/9674805/' }
+      },
+      {
+        year: 2021,
+        title: 'Enhanced Standard Compatible Image Compression Framework based on Auxiliary Codec Networks',
+        authors: 'Hanbin Son, Taeoh Kim, Hyeongmin Lee, Sangyoun Lee',
+        venue: 'IEEE TIP 2021 (IF 10.8)',
+        topic: 'Restoration & Vision',
+        type: 'journal',
+        links: { Paper: 'https://arxiv.org/abs/2009.14754' }
+      },
+      {
+        year: 2021,
+        title: 'Block-Attentive Subpixel Prediction Networks for Computationally Efficient Image Restoration',
+        authors: 'Taeoh Kim, Chajin Shin, Sangjin Lee, Sangyoun Lee',
+        venue: 'IEEE Access 2021 (IF 3.4)',
+        firstAuthor: true,
+        topic: 'Restoration & Vision',
+        type: 'journal',
+        links: { Paper: 'https://ieeexplore.ieee.org/document/9464349' }
+      },
+      {
+        year: 2021,
+        title: 'Test-Time Adaptation for Out-of-distributed Image Inpainting',
+        authors: 'Chajin Shin, Taeoh Kim, Sangjin Lee, Sangyoun Lee',
+        venue: 'ICIP 2021',
+        topic: 'Restoration & Vision',
+        type: 'conference',
+        links: {
+          Paper: 'https://ieeexplore.ieee.org/document/9506461',
+          Code: 'https://github.com/ChajinShin/AdaFill-Image_Inpainting'
+        }
+      },
+      {
+        year: 2020,
+        title: 'Learning Temporally Invariant and Localizable Features via Data Augmentation for Video Recognition',
+        authors: 'Taeoh Kim*, Hyeongmin Lee*, MyeongAh Cho*, Ho Seong Lee, Dong Heon Cho, Sangyoun Lee',
+        venue: 'ECCV Workshop 2020',
+        firstAuthor: true,
+        topic: 'Video Understanding',
+        type: 'conference',
+        links: { Paper: 'https://arxiv.org/abs/2008.05721' }
+      },
+      {
+        year: 2020,
+        title: 'Relational Deep Feature Learning for Heterogeneous Face Recognition',
+        authors: 'MyeongAh Cho, Taeoh Kim, Ig-Jae Kim, Kyungjae Lee, Sangyoun Lee',
+        venue: 'IEEE TIFS 2020 (IF 6.3)',
+        topic: 'Restoration & Vision',
+        type: 'journal',
+        links: { Paper: 'https://arxiv.org/abs/2003.00697' }
+      },
+      {
+        year: 2020,
+        title: 'Extrapolative-Interpolative Cycle-Consistency Learning For Video Frame Extrapolation',
+        authors: 'Sangjin Lee, Hyeongmin Lee, Taeoh Kim, Sangyoun Lee',
+        venue: 'ICIP 2020',
+        topic: 'Restoration & Vision',
+        type: 'conference',
+        links: { Paper: 'https://arxiv.org/abs/2005.13194' }
+      },
+      {
+        year: 2020,
+        title: 'AdaCoF: Adaptive Collaboration of Flows for Video Frame Interpolation',
+        authors: 'Hyeongmin Lee, Taeoh Kim, Tae-Young Chung, Daehyun Pak, Yuseok Ban, Sangyoun Lee',
+        venue: 'CVPR 2020',
+        topic: 'Restoration & Vision',
+        type: 'conference',
+        links: {
+          Paper: 'https://arxiv.org/abs/1907.10244',
+          Code: 'https://github.com/HyeongminLEE/AdaCoF-pytorch'
+        }
+      },
+      {
+        year: 2019,
+        title: 'Sampling Operator to Learn the Scalable Correlation Filter for Visual Tracking',
+        authors: 'Minkyu Lee, Taeoh Kim, Yuseok Ban, Eungyeol Song, Sangyoun Lee',
+        venue: 'IEEE Access 2019 (IF 3.4)',
+        topic: 'Restoration & Vision',
+        type: 'journal',
+        links: { Paper: 'https://ieeexplore.ieee.org/document/8803503' }
+      },
+      {
+        year: 2019,
+        title: 'SF-CNN: A Fast Compression Artifacts Removal via Spatial-To-Frequency Convolutional Neural Networks',
+        authors: 'Taeoh Kim, Hyeongmin Lee, Hanbin Son, Sangyoun Lee',
+        venue: 'ICIP 2019',
+        firstAuthor: true,
+        topic: 'Restoration & Vision',
+        type: 'conference',
+        links: { Paper: 'https://ieeexplore.ieee.org/document/8803503' }
+      },
+      {
+        year: 2019,
+        title: 'NIR-to-VIS Face Recognition via Embedding Relations and Coordinates of the Pairwise Features',
+        authors: 'MyeongAh Cho, Tae-Young Chung, Taeoh Kim, Sangyoun Lee',
+        venue: 'ICB 2019',
+        topic: 'Restoration & Vision',
+        type: 'conference',
+        links: { Paper: 'https://ieeexplore.ieee.org/document/8987306' }
+      },
+      {
+        year: 2018,
+        title: 'Collabonet: Collaboration of Generative Models by Unsupervised Classification',
+        authors: 'Hyeongmin Lee, Taeoh Kim, Eungyeol Song, Sangyoun Lee',
+        venue: 'ICIP 2018',
+        topic: 'Restoration & Vision',
+        type: 'conference',
+        links: { Paper: 'https://ieeexplore.ieee.org/document/8451825' }
+      }
+    ];
 
-          const target = href;
-          const offcanvasEl = document.getElementById('mobileSidebar');
-          const bsOffcanvas = bootstrap.Offcanvas.getInstance(offcanvasEl);
+    const RESEARCH_PILLARS = [
+      { key: 'Video Understanding', desc: 'Video LLMs, Action Detection, Retrieval, Benchmarks' },
+      { key: '3D / Gaussian', desc: 'Motion-Aware & Defocused 3D Gaussian Splatting' },
+      { key: 'Anomaly & Safety', desc: 'Video Anomaly Detection & Diffusion Forensics' },
+      { key: 'Restoration & Vision', desc: 'Video Deblurring, Frame Interpolation, Compression' }
+    ];
 
-          if (bsOffcanvas) {
-            bsOffcanvas.hide();
-          }
+    // =========================================================================
+    // 2. Render News, Topics, and Filterable Publications
+    // =========================================================================
+    let showAllNews = false;
+    function renderNews() {
+      const list = document.getElementById('news-list');
+      list.innerHTML = NEWS_DATA.map((item, idx) => {
+        const hiddenClass = (!showAllNews && idx >= 5) ? ' hidden-news' : '';
+        const recentClass = item.recent ? ' recent' : '';
+        const linksHtml = item.links.map(l =>
+          `<a class="inline-link" href="${l.url}" target="_blank" rel="noopener">${l.label} ↗</a>`
+        ).join('');
+        return `
+          <li class="news-item${recentClass}${hiddenClass}">
+            <span class="news-date">${item.recent ? '● ' : ''}${item.date}</span>
+            <div class="news-text">${item.text} ${linksHtml}</div>
+          </li>
+        `;
+      }).join('');
+      const btn = document.getElementById('toggle-news-btn');
+      btn.textContent = showAllNews ? 'Show recent (5)' : `Show all (${NEWS_DATA.length})`;
+    }
 
-          setTimeout(() => {
-            const targetEl = document.querySelector(target);
-            if (targetEl) {
-              targetEl.scrollIntoView({ behavior: 'smooth' });
-              history.pushState(null, '', target);
-            }
-          }, 300);
+    document.getElementById('toggle-news-btn').addEventListener('click', () => {
+      showAllNews = !showAllNews;
+      renderNews();
+    });
+
+    function renderTopics() {
+      const grid = document.getElementById('topic-grid');
+      grid.innerHTML = RESEARCH_PILLARS.map(p => {
+        const count = PUBLICATIONS.filter(pub => pub.topic === p.key).length;
+        return `
+          <button class="topic-pill" data-topic="${p.key}">
+            <div>
+              <span class="topic-name">${p.key}</span>
+              <span class="topic-sub">${p.desc}</span>
+            </div>
+            <span class="topic-count">${count}</span>
+          </button>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.topic-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.dataset.topic;
+          renderFilterChips();
+          renderPublications();
+          document.getElementById('publications').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+    }
+
+    const FILTERS = [
+      { id: 'all', label: 'All' },
+      { id: 'award', label: 'Oral / Spotlight' },
+      { id: 'first', label: 'First Author' },
+      { id: 'Video Understanding', label: 'Video Understanding' },
+      { id: '3D / Gaussian', label: '3D / Gaussian' },
+      { id: 'Anomaly & Safety', label: 'Anomaly & Safety' },
+      { id: 'Restoration & Vision', label: 'Restoration & Vision' },
+      { id: 'journal', label: 'Journals' }
+    ];
+
+    let activeFilter = 'all';
+    let searchQuery = '';
+
+    function renderFilterChips() {
+      const wrap = document.getElementById('filter-chips');
+      wrap.innerHTML = FILTERS.map(f => `
+        <button class="chip${activeFilter === f.id ? ' active' : ''}" data-filter="${f.id}">${f.label}</button>
+      `).join('');
+
+      wrap.querySelectorAll('.chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          activeFilter = chip.dataset.filter;
+          renderFilterChips();
+          renderPublications();
+        });
+      });
+    }
+
+    function highlightSelf(authors) {
+      return authors.replace(/(Taeoh Kim\*?)/g, '<span class="me">$1</span>');
+    }
+
+    function renderPublications() {
+      const container = document.getElementById('pub-container');
+      const counter = document.getElementById('pub-counter');
+      const q = searchQuery.trim().toLowerCase();
+
+      const filtered = PUBLICATIONS.filter(pub => {
+        if (activeFilter === 'award' && !pub.award) return false;
+        if (activeFilter === 'first' && !pub.firstAuthor) return false;
+        if (activeFilter === 'journal' && pub.type !== 'journal') return false;
+        if (['Video Understanding', '3D / Gaussian', 'Anomaly & Safety', 'Restoration & Vision'].includes(activeFilter)) {
+          if (pub.topic !== activeFilter) return false;
+        }
+        if (q) {
+          const hay = `${pub.title} ${pub.authors} ${pub.venue} ${pub.year} ${pub.topic}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      counter.textContent = `Showing ${filtered.length} of ${PUBLICATIONS.length} papers`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="empty-state">No publications matched your filter. Try clearing the search or selecting "All".</div>`;
+        return;
+      }
+
+      const byYear = filtered.reduce((acc, pub) => {
+        (acc[pub.year] = acc[pub.year] || []).push(pub);
+        return acc;
+      }, {});
+
+      const years = Object.keys(byYear).sort((a, b) => Number(b) - Number(a));
+      container.innerHTML = years.map(year => `
+        <div class="year-group">
+          <div class="year-divider">
+            <span class="year-label">${year}</span>
+            <span class="year-line"></span>
+          </div>
+          <div class="pub-list">
+            ${byYear[year].map(pub => `
+              <article class="pub-card">
+                <div class="pub-badges">
+                  <span class="badge badge-venue">${pub.venue}</span>
+                  ${pub.award ? `<span class="badge badge-award">★ ${pub.award}</span>` : ''}
+                  ${pub.firstAuthor ? `<span class="badge badge-first">First Author</span>` : ''}
+                  <span class="badge badge-topic">${pub.topic}</span>
+                </div>
+                <h3 class="pub-title">${pub.title}</h3>
+                <p class="pub-authors">${highlightSelf(pub.authors)}</p>
+                <div class="pub-links">
+                  ${Object.entries(pub.links).map(([name, url]) => `
+                    <a class="pub-link" href="${url}" target="_blank" rel="noopener">${name} ↗</a>
+                  `).join('')}
+                </div>
+              </article>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('pub-search').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderPublications();
+    });
+
+    // =========================================================================
+    // 3. Theme Toggle, Mobile Drawer, Scroll Spy & Animated Counters
+    // =========================================================================
+    const htmlEl = document.documentElement;
+    const savedTheme = localStorage.getItem('taeoh-theme') || 'dark';
+    applyTheme(savedTheme);
+
+    function applyTheme(theme) {
+      htmlEl.setAttribute('data-theme', theme);
+      localStorage.setItem('taeoh-theme', theme);
+      document.getElementById('icon-sun').style.display = theme === 'dark' ? 'block' : 'none';
+      document.getElementById('icon-moon').style.display = theme === 'dark' ? 'none' : 'block';
+    }
+
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      applyTheme(htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    });
+
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    menuToggle.addEventListener('click', () => mobileDrawer.classList.toggle('open'));
+    mobileDrawer.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => mobileDrawer.classList.remove('open'));
+    });
+
+    // Hero mouse spotlight
+    const heroCard = document.getElementById('hero-card');
+    heroCard.addEventListener('mousemove', (e) => {
+      const rect = heroCard.getBoundingClientRect();
+      heroCard.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+      heroCard.style.setProperty('--my', `${e.clientY - rect.top}px`);
+    });
+
+    // Scroll progress + Back-to-top + Scroll spy
+    const progressEl = document.getElementById('scroll-progress');
+    const topBtn = document.getElementById('top-btn');
+    const sections = ['about', 'career', 'news', 'publications'].map(id => document.getElementById(id));
+    const navAnchors = document.querySelectorAll('#desktop-nav a[href^="#"]');
+
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      progressEl.style.width = docHeight > 0 ? `${(scrollTop / docHeight) * 100}%` : '0%';
+      topBtn.classList.toggle('show', scrollTop > 420);
+
+      let currentId = 'about';
+      for (const sec of sections) {
+        if (sec && sec.getBoundingClientRect().top <= 140) currentId = sec.id;
+      }
+      navAnchors.forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${currentId}`));
+    }, { passive: true });
+
+    topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // Reveal on scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
         }
       });
-    });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-    document.getElementById('topButton').addEventListener('click', function() {
-        window.scrollTo({
-        top: 0,
-        behavior: 'smooth'
-        });
-    });
+    // =========================================================================
+    // 4. Spatio-Temporal Motion Field Background Canvas (Optical Flow inspired)
+    // =========================================================================
+    (function initFlowCanvas() {
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduceMotion) return;
+
+      const canvas = document.getElementById('flow-canvas');
+      const ctx = canvas.getContext('2d');
+      let w = 0, h = 0, nodes = [];
+      const mouse = { x: -999, y: -999 };
+
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+        const count = Math.min(48, Math.floor((w * h) / 28000));
+        nodes = Array.from({ length: count }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 0.45,
+          vy: (Math.random() - 0.5) * 0.45,
+          r: Math.random() * 1.6 + 1.1
+        }));
+      }
+
+      window.addEventListener('resize', resize);
+      window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
+      resize();
+
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        const isDark = htmlEl.getAttribute('data-theme') !== 'light';
+        const dotColor = isDark ? 'rgba(46, 229, 157, 0.35)' : 'rgba(0, 168, 76, 0.25)';
+        const lineRgb = isDark ? '56, 189, 248' : '2, 132, 199';
+
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          n.x += n.vx;
+          n.y += n.vy;
+          if (n.x < 0 || n.x > w) n.vx *= -1;
+          if (n.y < 0 || n.y > h) n.vy *= -1;
+
+          // Subtle cursor repulsion like motion field disturbance
+          const dxm = n.x - mouse.x;
+          const dym = n.y - mouse.y;
+          const distM = Math.hypot(dxm, dym);
+          if (distM < 140 && distM > 1) {
+            n.x += (dxm / distM) * 0.65;
+            n.y += (dym / distM) * 0.65;
+          }
+
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+          ctx.fillStyle = dotColor;
+          ctx.fill();
+
+          for (let j = i + 1; j < nodes.length; j++) {
+            const m = nodes[j];
+            const dist = Math.hypot(n.x - m.x, n.y - m.y);
+            if (dist < 145) {
+              const alpha = (1 - dist / 145) * (isDark ? 0.14 : 0.10);
+              ctx.beginPath();
+              ctx.moveTo(n.x, n.y);
+              ctx.lineTo(m.x, m.y);
+              ctx.strokeStyle = `rgba(${lineRgb}, ${alpha.toFixed(3)})`;
+              ctx.lineWidth = 1;
+              ctx.stroke();
+            }
+          }
+        }
+        requestAnimationFrame(draw);
+      }
+      requestAnimationFrame(draw);
+    })();
+
+    // Initial Render
+    renderNews();
+    renderTopics();
+    renderFilterChips();
+    renderPublications();
   </script>
 </body>
 </html>
