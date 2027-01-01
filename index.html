@@ -537,7 +537,7 @@
     .frame-telemetry {
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: center;
       width: 248px;
       max-width: 100%;
       padding: 7px 12px;
@@ -1231,7 +1231,6 @@
           </div>
           <div class="frame-telemetry">
             <span>● REC · CV/ML</span>
-            <span id="timecode">2018 → 2026</span>
           </div>
         </div>
       </div>
@@ -1255,7 +1254,7 @@
           <div class="career-list">
             <div class="career-item">
               <div class="career-role">Applied AI Scientist, Technical Lead of Vision Team</div>
-              <div class="career-org">NAVER Cloud Corporation</div>
+              <div class="career-org">NAVER Cloud Corporation (2020~)</div>
               <div class="career-meta">Media Understanding, LLMs, Search &amp; Service R&amp;D</div>
             </div>
             <div class="career-item">
@@ -1270,8 +1269,12 @@
             </div>
             <div class="career-item">
               <div class="career-role">Ph.D. in Electronic Engineering</div>
-              <div class="career-org">Yonsei University</div>
-              <div class="career-meta">Video Deblurring, Frame Interpolation, Image Restoration &amp; Vision</div>
+              <div class="career-org">Yonsei University (2021)</div>
+              <div class="career-meta">Image/Video Restoration</div>
+            </div>
+            <div class="career-item">
+              <div class="career-role">B.S. in Electronic Engineering</div>
+              <div class="career-org">Yonsei University (2015)</div>
             </div>
           </div>
         </div>
@@ -1323,7 +1326,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>&copy; <strong>Taeoh Kim</strong> · Last Updated 2026-12-30</p>
+    <p>&copy; <strong>Taeoh Kim</strong> · Last Updated 2027-01-01</p>
   </footer>
 
   <button id="top-btn" aria-label="Back to top">
@@ -1737,7 +1740,6 @@
     const FILTERS = [
       { id: 'all', label: 'All' },
       { id: 'award', label: 'Oral / Spotlight' },
-      { id: 'first', label: 'First Author' },
       { id: 'Video Understanding', label: 'Video Understanding' },
       { id: '3D / Gaussian', label: '3D / Gaussian' },
       { id: 'Anomaly & Safety', label: 'Anomaly & Safety' },
@@ -1774,7 +1776,6 @@
 
       const filtered = PUBLICATIONS.filter(pub => {
         if (activeFilter === 'award' && !pub.award) return false;
-        if (activeFilter === 'first' && !pub.firstAuthor) return false;
         if (activeFilter === 'journal' && pub.type !== 'journal') return false;
         if (['Video Understanding', '3D / Gaussian', 'Anomaly & Safety', 'Restoration & Vision'].includes(activeFilter)) {
           if (pub.topic !== activeFilter) return false;
